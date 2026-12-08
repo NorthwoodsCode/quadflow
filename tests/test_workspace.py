@@ -7,9 +7,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from four_roles.engine import ROOT
-from four_roles.errors import Blocked
-from four_roles.workspace import (changes, copy_tree, digest, matches, out_of_scope, relative_within,
+from quadflow.engine import ROOT
+from quadflow.errors import Blocked
+from quadflow.workspace import (changes, copy_tree, digest, matches, out_of_scope, relative_within,
                                   restore, snapshot, unified_diff)
 
 HOOK = ROOT / "hooks/ownership_hook.py"
@@ -119,7 +119,7 @@ class HookTests(unittest.TestCase):
         self.log = Path(self.temp.name) / "hook.log"
 
     def test_tripwire_flags_suspicious_constructs_only(self):
-        from four_roles.workspace import tripwire
+        from quadflow.workspace import tripwire
         (self.work / "app/clean.py").write_text("def greet(name=None):\n    return name or 'World'\n")
         (self.work / "app/shady.py").write_text("import os\nos._exit(0)\n")
         notes = tripwire(self.work, ["app/clean.py", "app/shady.py", "app/missing.py", "notes.txt"])
@@ -178,7 +178,7 @@ class HookTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
 
     def test_generated_hook_command_survives_the_shell_with_glob_patterns(self):
-        from four_roles.claude_cli import build_settings
+        from quadflow.claude_cli import build_settings
         (self.work / "tests_qa/test_a.py").write_text("")
         (self.work / "tests_qa/test_b.py").write_text("")
         settings = build_settings(HOOK, self.work, ["tests_qa/*"], self.log)

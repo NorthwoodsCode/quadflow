@@ -5,8 +5,8 @@ report shape a model returns. They let the whole loop run with no model and no q
 """
 from pathlib import Path
 
-from four_roles.errors import Infrastructure
-from four_roles.roles import on_first_attempt
+from quadflow.errors import Infrastructure
+from quadflow.roles import on_first_attempt
 
 FIXED = '''"""Greeting with trimmed names and a World fallback."""
 import sys

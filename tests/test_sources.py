@@ -5,9 +5,9 @@ import subprocess
 import unittest
 from pathlib import Path
 
-from four_roles.engine import Engine, export_git, new_run
-from four_roles.errors import Blocked
-from four_roles.workspace import copy_tree, git_style_diff
+from quadflow.engine import Engine, export_git, new_run
+from quadflow.errors import Blocked
+from quadflow.workspace import copy_tree, git_style_diff
 from tests.support import DirectVerifier, TempProject
 
 GIT = shutil.which("git")
@@ -23,7 +23,7 @@ def git(repo, *args):
 class GitSourceTests(TempProject):
     def setUp(self):
         super().setUp()
-        from four_roles.engine import ROOT
+        from quadflow.engine import ROOT
         copy_tree(ROOT / "demo", self.root / "demo")
         self.repo = self.root / "vendor"
         self.repo.mkdir()
@@ -120,7 +120,7 @@ class PatchEdgeCaseTests(unittest.TestCase):
 class DirSourceAndPatchTests(TempProject):
     def setUp(self):
         super().setUp()
-        from four_roles.engine import ROOT
+        from quadflow.engine import ROOT
         copy_tree(ROOT / "demo", self.root / "demo")
 
     def test_patch_is_refused_before_verification_and_named_after_approval(self):

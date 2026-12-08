@@ -8,9 +8,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from four_roles.engine import ROOT
-from four_roles.verify import MARKER, acceptance_evidence, unit_evidence, unit_passed, unit_sensitive
-from four_roles.workspace import copy_tree
+from quadflow.engine import ROOT
+from quadflow.verify import MARKER, acceptance_evidence, unit_evidence, unit_passed, unit_sensitive
+from quadflow.workspace import copy_tree
 from tests.support import run_python
 
 UNIT_RUNNER = ROOT / "checks/unit_runner.py"
@@ -126,7 +126,7 @@ class UnitRunnerTests(unittest.TestCase):
 class CommandCheckTests(unittest.TestCase):
     def test_forbidden_output_fails_a_command_check_even_with_exit_zero(self):
         from tests.support import DirectVerifier
-        from four_roles.profile import load_profile
+        from quadflow.profile import load_profile
         config = load_profile(ROOT, ROOT / "profiles/demo.json", "scripted", "tasks/demo-04")
         task = json.loads((ROOT / "tasks/demo-04/task.json").read_text())
         config["checks"]["skipper"] = {"kind": "command", "argv": [sys.executable, "-c",

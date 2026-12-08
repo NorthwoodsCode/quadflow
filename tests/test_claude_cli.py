@@ -5,8 +5,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from four_roles import claude_cli
-from four_roles.errors import Infrastructure, InvalidReport
+from quadflow import claude_cli
+from quadflow.errors import Infrastructure, InvalidReport
 
 WRITER = {"tools": ["Read", "Grep", "Glob", "Edit", "Write"], "allowed_paths": ["app/greeting.py"],
           "model": None, "effort": None}

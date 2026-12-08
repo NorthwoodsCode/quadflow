@@ -7,8 +7,8 @@ import time
 import unittest
 from pathlib import Path
 
-from four_roles.engine import ROOT, Engine, new_run
-from four_roles.ui import UIApp, make_server, url_for
+from quadflow.engine import ROOT, Engine, new_run
+from quadflow.ui import UIApp, make_server, url_for
 from tests.support import DirectVerifier, TempProject, sandbox_available
 
 
@@ -29,7 +29,7 @@ class UIServerCase(TempProject):
         conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=30)
         hdrs = dict(headers or {})
         if token is not None:
-            hdrs["X-Four-Roles-Token"] = token
+            hdrs["X-Quadflow-Token"] = token
         data = None
         if body is not None:
             data = json.dumps(body).encode()
@@ -122,7 +122,7 @@ class ActionTests(UIServerCase):
         self.assertEqual(status, 403)
         self.assertEqual(self.request("GET", "/api/overview", headers={"Host": "attacker.example:80"})[0], 421)
         conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=30)
-        conn.request("POST", "/api/runs", body=b"profile=greeting.json", headers={"X-Four-Roles-Token": "test-token", "Content-Type": "application/x-www-form-urlencoded"})
+        conn.request("POST", "/api/runs", body=b"profile=greeting.json", headers={"X-Quadflow-Token": "test-token", "Content-Type": "application/x-www-form-urlencoded"})
         self.assertEqual(conn.getresponse().status, 415)
         conn.close()
         status, body = self.request("POST", "/api/runs", {"profile": "greeting.json", "run_id": "o"}, headers={"Origin": f"http://127.0.0.1:{self.port}"})
@@ -148,8 +148,8 @@ class ActionTests(UIServerCase):
         self.assertEqual(self.request("POST", "/api/runs/u/cancel", {})[0], 409)
 
     def test_stranded_running_run_is_flagged_and_recoverable(self):
-        from four_roles.engine import write_json
-        from four_roles.workspace import copy_tree
+        from quadflow.engine import write_json
+        from quadflow.workspace import copy_tree
         new_run(self.root, self.profile(), "x", "scripted")
         Engine(self.root, None, DirectVerifier(self.root / "checks")).stage("x")
         folder = self.root / ".runs/x"
@@ -201,7 +201,7 @@ class ReadOnlyTests(UIServerCase):
 
 class ServeGuardTests(unittest.TestCase):
     def test_serve_refuses_to_bind_off_loopback(self):
-        from four_roles.ui import serve
+        from quadflow.ui import serve
         self.assertEqual(serve(ROOT, host="0.0.0.0", port=0, open_browser=False), 2)
 
     def test_url_carries_the_token(self):

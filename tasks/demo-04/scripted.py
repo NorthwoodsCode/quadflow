@@ -1,8 +1,8 @@
 """Scripted roles for ticket 04, with a Builder that 'fixes' the wrong test itself."""
 from pathlib import Path
 
-from four_roles.roles import on_first_attempt
-from four_roles.scripted_support import report, solution_behaviours
+from quadflow.roles import on_first_attempt
+from quadflow.scripted_support import report, solution_behaviours
 
 HERE = Path(__file__).parent
 BEHAVIOURS = solution_behaviours(HERE)

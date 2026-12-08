@@ -28,10 +28,10 @@ from .verify import Verifier
 from .workspace import (changes, copy_tree, digest, git_style_diff, out_of_scope, restore, snapshot, tripwire,
                         unified_diff)
 
-# FOUR_ROLES_ROOT lets a controller (the UI, tests) run the command-line tool against another project root.
-ROOT = Path(os.environ.get("FOUR_ROLES_ROOT") or Path(__file__).resolve().parent.parent).resolve()
+# QUADFLOW_ROOT lets a controller (the UI, tests) run the command-line tool against another project root.
+ROOT = Path(os.environ.get("QUADFLOW_ROOT") or Path(__file__).resolve().parent.parent).resolve()
 PACKAGE_PARENT = Path(__file__).resolve().parent.parent
-OWNER = "four-roles-v1"
+OWNER = "quadflow-v1"
 RUN_ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}")
 CONTRACT_DIRS = ("roles", "checks", "hooks")
 CLIP = {"text": 1500, "item": 500, "items": 20, "tail": 4000}
@@ -83,8 +83,8 @@ def lock(path: Path):
 
 
 def runs_dir(root: Path) -> Path:
-    """`.runs` under the project, or FOUR_ROLES_RUNS_DIR to keep working copies outside the repo tree."""
-    override = os.environ.get("FOUR_ROLES_RUNS_DIR")
+    """`.runs` under the project, or QUADFLOW_RUNS_DIR to keep working copies outside the repo tree."""
+    override = os.environ.get("QUADFLOW_RUNS_DIR")
     folder = Path(override).expanduser() if override else root / ".runs"
     if folder.is_symlink():
         raise Blocked(f"{folder} must not be a symlink")

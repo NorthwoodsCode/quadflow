@@ -1,7 +1,7 @@
 """Scripted roles for the discount task: offline demo, fault scenarios and engine tests."""
 from pathlib import Path
 
-from four_roles.roles import on_first_attempt
+from quadflow.roles import on_first_attempt
 
 FIXED = '''"""Order pricing. Money is integer cents."""
 

@@ -1,4 +1,4 @@
-"""Command line. Run with `python3 -B -m four_roles COMMAND`. Nothing to install."""
+"""Command line. Run with `python3 -B -m quadflow COMMAND`. Nothing to install."""
 from __future__ import annotations
 
 import argparse
@@ -85,11 +85,11 @@ def status_text(engine: Engine, run_id: str) -> str:
             lines.append(f"  {handoff['invocation']:02d} {entry['role']:<8} #{entry['attempt']} {entry['outcome']:<16} "
                          f"changed: {changed:<28} {text[:90]}")
     if state["status"] == "AWAITING_HUMAN_APPROVAL":
-        lines += ["", f"Read the artifacts:  python3 -B -m four_roles show {run_id}",
-                  f"Then approve:        python3 -B -m four_roles approve {run_id} --snapshot {state['verified_snapshot']}"]
+        lines += ["", f"Read the artifacts:  python3 -B -m quadflow show {run_id}",
+                  f"Then approve:        python3 -B -m quadflow approve {run_id} --snapshot {state['verified_snapshot']}"]
     elif state["status"] == "BLOCKED" and state["retryable"]:
         what = "reruns only the checks on the kept edits" if state.get("pending_checks") else "runs the role again"
-        lines += ["", f"This failure is retryable ({what}):  python3 -B -m four_roles retry {run_id}"]
+        lines += ["", f"This failure is retryable ({what}):  python3 -B -m quadflow retry {run_id}"]
     return "\n".join(lines)
 
 
@@ -148,14 +148,14 @@ def show_text(engine: Engine, run_id: str) -> str:
     lines += ["", "## Approval", ""]
     if state["status"] == "AWAITING_HUMAN_APPROVAL":
         lines += [f"Verified snapshot: {state['verified_snapshot']}", "",
-                  f"    python3 -B -m four_roles approve {run_id} --snapshot {state['verified_snapshot']}"]
+                  f"    python3 -B -m quadflow approve {run_id} --snapshot {state['verified_snapshot']}"]
     else:
         lines.append(f"Run is {state['status']}; nothing to approve.")
     return "\n".join(lines)
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="python3 -B -m four_roles",
+    parser = argparse.ArgumentParser(prog="python3 -B -m quadflow",
                                      description="Four roles, one orchestrator: a supervised coding exercise")
     commands = parser.add_subparsers(dest="command", required=True)
     doc = commands.add_parser("doctor", help="check local prerequisites; makes no model request")

@@ -9,7 +9,7 @@ point into the private repo and cannot be followed. The spine was kept; the part
 
 | Idea | Original | Here |
 |---|---|---|
-| Deterministic orchestrator owns order, verification, handoffs and approval | `four_agents/engine.py` | `four_roles/engine.py` |
+| Deterministic orchestrator owns order, verification, handoffs and approval | `four_agents/engine.py` | `quadflow/engine.py` |
 | Fresh session per role; the Reviewer never sees the Builder's narrative | yes | yes, enforced by packet construction |
 | Checks run by the orchestrator in bubblewrap, never by a worker | yes | yes, same mount and limit design |
 | Evidence over exit codes | completion counts in one process | parent-child runner with an on-disk count |

@@ -7,10 +7,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from four_roles.engine import ROOT
-from four_roles.process import run
-from four_roles.verify import Verifier, check_argv
-from four_roles.workspace import copy_tree
+from quadflow.engine import ROOT
+from quadflow.process import run
+from quadflow.verify import Verifier, check_argv
+from quadflow.workspace import copy_tree
 
 CONTRACT_DIRS = ("tasks", "roles", "checks", "hooks", "profiles")
 
@@ -49,7 +49,7 @@ class TempProject(unittest.TestCase):
     """A disposable copy of the contract directories, so tests can create runs and mutate files."""
 
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory(prefix="four-roles-test-")
+        self.temp = tempfile.TemporaryDirectory(prefix="quadflow-test-")
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name) / "project"
         self.root.mkdir()

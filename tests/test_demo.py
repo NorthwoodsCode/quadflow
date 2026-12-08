@@ -4,10 +4,10 @@ import json
 import unittest
 from pathlib import Path
 
-from four_roles.engine import ROOT, Engine, new_run
-from four_roles.errors import Blocked
-from four_roles.profile import load_profile
-from four_roles.roles import scenario_names
+from quadflow.engine import ROOT, Engine, new_run
+from quadflow.errors import Blocked
+from quadflow.profile import load_profile
+from quadflow.roles import scenario_names
 from tests.support import DirectVerifier, TempProject
 
 TICKETS = sorted(p.name for p in (ROOT / "tasks").glob("demo-*"))
@@ -19,7 +19,7 @@ EXPECTED_END = {  # scenario -> final status; everything else is expected to rea
 class DemoProject(TempProject):
     def setUp(self):
         super().setUp()
-        from four_roles.workspace import copy_tree
+        from quadflow.workspace import copy_tree
         copy_tree(ROOT / "demo", self.root / "demo")
 
     def engine(self):

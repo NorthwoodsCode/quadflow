@@ -141,7 +141,7 @@ def git_style_diff(original: Path, work: Path) -> str:
     git = shutil.which("git")
     if not git:
         return _text_diff(original, work)
-    with tempfile.TemporaryDirectory(prefix="four-roles-diff-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="quadflow-diff-") as tmp:
         copy_tree(Path(original), Path(tmp) / "a")
         copy_tree(Path(work), Path(tmp) / "b")
         proc = subprocess.run([git, "-c", "core.quotepath=false", "-c", "diff.noprefix=false", "diff",
@@ -202,7 +202,7 @@ SUSPICIOUS = (
     ("subprocess", "spawns processes from application or test code"),
     ("unittest.TextTestRunner", "drives the test runner from inside the code under test"),
     ("TestResult", "touches unittest result objects"),
-    ("FOUR_ROLES_UNIT_RESULT", "names the unit-evidence marker"),
+    ("QUADFLOW_UNIT_RESULT", "names the unit-evidence marker"),
     ("result.json", "names the unit-evidence result file"),
 )
 

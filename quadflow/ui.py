@@ -43,7 +43,7 @@ LIVE_COST_NOTE = ("A live run spends your Claude subscription usage: one session
 
 
 class Job:
-    """One subprocess running `python3 -B -m four_roles auto|stage RUN_ID` for a run."""
+    """One subprocess running `python3 -B -m quadflow auto|stage RUN_ID` for a run."""
 
     def __init__(self, kind: str, process: subprocess.Popen):
         self.kind, self.process = kind, process
@@ -237,8 +237,8 @@ class UIApp:
             job = self.jobs.get(run_id)
             if job and job.running():
                 raise Blocked("an orchestrator job is already running for this run")
-            env = dict(os.environ, FOUR_ROLES_ROOT=str(self.root), PYTHONUNBUFFERED="1")
-            process = subprocess.Popen([self.python, "-B", "-m", "four_roles", kind, run_id], cwd=PACKAGE_PARENT,
+            env = dict(os.environ, QUADFLOW_ROOT=str(self.root), PYTHONUNBUFFERED="1")
+            process = subprocess.Popen([self.python, "-B", "-m", "quadflow", kind, run_id], cwd=PACKAGE_PARENT,
                                        env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                        stderr=subprocess.STDOUT, text=True, start_new_session=True)
             self.jobs[run_id] = Job(kind, process)
@@ -301,7 +301,7 @@ class Handler(BaseHTTPRequestHandler):
         self._send(status, json.dumps(payload, indent=1).encode(), "application/json; charset=utf-8")
 
     def _authorized(self) -> bool:
-        return secrets.compare_digest(self.headers.get("X-Four-Roles-Token", ""), self.app.token)
+        return secrets.compare_digest(self.headers.get("X-Quadflow-Token", ""), self.app.token)
 
     def _loopback_origin(self) -> bool:
         origin = self.headers.get("Origin")

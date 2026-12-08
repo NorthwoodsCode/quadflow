@@ -20,7 +20,7 @@ from .errors import Blocked, Infrastructure
 from .process import run
 from .workspace import copy_tree, digest, matches, snapshot
 
-MARKER = "FOUR_ROLES_UNIT_RESULT="
+MARKER = "QUADFLOW_UNIT_RESULT="
 PYTHON = "/usr/bin/python3"
 DEFAULT_PATH = "/usr/bin:/bin"
 COUNT_KEYS = {"discovered", "tests_run", "failures", "errors", "skipped", "expected_failures",
@@ -72,7 +72,7 @@ def probe(shared_checks: Path) -> str:
             "try:\n s.connect(('1.1.1.1',443)); raise SystemExit('network reachable')\n"
             "except OSError: pass\n"
             "print('sandbox probe passed')\n")
-    with tempfile.TemporaryDirectory(prefix="four-roles-probe-") as folder:
+    with tempfile.TemporaryDirectory(prefix="quadflow-probe-") as folder:
         work = Path(folder) / "work"
         work.mkdir()
         (work / "marker").write_text("unchanged")
@@ -194,7 +194,7 @@ class Verifier:
         """Run the QA check against the original code with QA's files laid over it. It must fail."""
         qa = config["checks"][config["qa_check"]]
         qa_paths = config["roles"]["QA"]["allowed_paths"]
-        with tempfile.TemporaryDirectory(prefix="four-roles-mutation-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="quadflow-mutation-") as tmp:
             base = Path(tmp) / "original"
             copy_tree(original, base)
             current = snapshot(work)

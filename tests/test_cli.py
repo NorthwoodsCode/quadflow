@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from four_roles.engine import ROOT
+from quadflow.engine import ROOT
 from tests.support import sandbox_available
 
 
@@ -15,7 +15,7 @@ from tests.support import sandbox_available
 class CommandLineTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.temp = tempfile.TemporaryDirectory(prefix="four-roles-cli-")
+        cls.temp = tempfile.TemporaryDirectory(prefix="quadflow-cli-")
         cls.root = Path(cls.temp.name) / "project"
         shutil.copytree(ROOT, cls.root, ignore=shutil.ignore_patterns(".runs", ".git", "__pycache__", "*.pyc"))
 
@@ -24,7 +24,7 @@ class CommandLineTests(unittest.TestCase):
         cls.temp.cleanup()
 
     def cli(self, *args, expect=0):
-        result = subprocess.run([sys.executable, "-B", "-m", "four_roles", *args], cwd=self.root,
+        result = subprocess.run([sys.executable, "-B", "-m", "quadflow", *args], cwd=self.root,
                                 capture_output=True, text=True, timeout=300)
         self.assertEqual(result.returncode, expect, result.stdout + result.stderr)
         return result.stdout

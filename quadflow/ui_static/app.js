@@ -45,7 +45,7 @@ function notice(text, kind) {
 }
 
 async function api(path, options = {}) {
-  const headers = Object.assign({ "X-Four-Roles-Token": state.token }, options.headers || {});
+  const headers = Object.assign({ "X-Quadflow-Token": state.token }, options.headers || {});
   if (options.body !== undefined) { headers["Content-Type"] = "application/json"; options.body = JSON.stringify(options.body); }
   const response = await fetch(path, Object.assign({}, options, { headers }));
   const payload = response.headers.get("content-type")?.includes("json") ? await response.json() : {};
@@ -57,8 +57,8 @@ async function api(path, options = {}) {
 function loadToken() {
   const params = new URLSearchParams(location.search);
   state.deepLink = { view: params.get("view"), run: params.get("run"), tab: params.get("tab"), attempt: params.get("attempt") };
-  if (params.get("token")) sessionStorage.setItem("four_roles_token", params.get("token"));
-  state.token = sessionStorage.getItem("four_roles_token");
+  if (params.get("token")) sessionStorage.setItem("quadflow_token", params.get("token"));
+  state.token = sessionStorage.getItem("quadflow_token");
   syncUrl();
   return !!state.token;
 }

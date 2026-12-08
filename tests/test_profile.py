@@ -2,9 +2,9 @@
 import json
 import unittest
 
-from four_roles.engine import ROOT
-from four_roles.errors import Blocked
-from four_roles.profile import load_profile, validate_task
+from quadflow.engine import ROOT
+from quadflow.errors import Blocked
+from quadflow.profile import load_profile, validate_task
 from tests.support import TempProject
 
 

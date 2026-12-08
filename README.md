@@ -1,6 +1,8 @@
-# Four roles, one orchestrator
+# quadflow
 
-[![ci](https://github.com/NorthwoodsCode/four-agent-system-claude-version/actions/workflows/ci.yml/badge.svg)](https://github.com/NorthwoodsCode/four-agent-system-claude-version/actions/workflows/ci.yml)
+Four roles, one orchestrator. Nothing ships on its own say-so.
+
+[![ci](https://github.com/NorthwoodsCode/quadflow/actions/workflows/ci.yml/badge.svg)](https://github.com/NorthwoodsCode/quadflow/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 > A supervised coding exercise. SCOUT, BUILDER, QA and REVIEWER are fresh Claude Code sessions with
@@ -24,21 +26,21 @@ Everything can run offline first. The scripted provider stands in for the model,
 artifact of the loop before spending any quota.
 
 ```bash
-cd four-agent-system-claude-version          # your clone of this repository
-python3 -B -m four_roles doctor --scripted --strict
-python3 -B -m four_roles new --scripted --id demo
-python3 -B -m four_roles auto demo
-python3 -B -m four_roles show demo
-python3 -B -m four_roles approve demo --snapshot <hash printed by show>
-python3 -B -m four_roles reset demo --confirm demo
+cd quadflow                                  # your clone of this repository
+python3 -B -m quadflow doctor --scripted --strict
+python3 -B -m quadflow new --scripted --id demo
+python3 -B -m quadflow auto demo
+python3 -B -m quadflow show demo
+python3 -B -m quadflow approve demo --snapshot <hash printed by show>
+python3 -B -m quadflow reset demo --confirm demo
 ```
 
 The offline demo can also show the loop going wrong, which is where most of the lessons are:
 
 ```bash
-python3 -B -m four_roles scenarios
-python3 -B -m four_roles new --scripted --scenario weak-qa --id demo-weak
-python3 -B -m four_roles auto demo-weak
+python3 -B -m quadflow scenarios
+python3 -B -m quadflow new --scripted --scenario weak-qa --id demo-weak
+python3 -B -m quadflow auto demo-weak
 ```
 
 In `weak-qa` the first QA attempt writes a test that passes on the buggy template, the mutation
@@ -54,12 +56,12 @@ the sandbox, and makes no model request. A live run spends your Claude subscript
 sessions on the happy path, more if repairs are needed.
 
 ```bash
-python3 -B -m four_roles doctor --strict
-python3 -B -m four_roles new --id first-live
-python3 -B -m four_roles stage first-live        # runs only SCOUT: read-only, the cheapest live call
+python3 -B -m quadflow doctor --strict
+python3 -B -m quadflow new --id first-live
+python3 -B -m quadflow stage first-live        # runs only SCOUT: read-only, the cheapest live call
 cat .runs/first-live/attempts/01-SCOUT-1/handoff.json
-python3 -B -m four_roles auto first-live         # continue with BUILDER, QA and REVIEWER
-python3 -B -m four_roles show first-live
+python3 -B -m quadflow auto first-live         # continue with BUILDER, QA and REVIEWER
+python3 -B -m quadflow show first-live
 ```
 
 Stop after the first `stage` and read the handoff. If the Scout's report parsed and `runtime.structured_output_source`
@@ -92,7 +94,7 @@ directory, so you can read exactly what was run.
 
 | Property | How it holds |
 |---|---|
-| Stage order, repair cap, invocation cap, timeouts | code in `four_roles/engine.py` |
+| Stage order, repair cap, invocation cap, timeouts | code in `quadflow/engine.py` |
 | Which tools a role has | `--tools`, `--allowedTools` and `--disallowedTools` on the CLI, chosen by the orchestrator |
 | File ownership | the hook denies the write; after the stage the orchestrator diffs a hash snapshot and reverts every change of an attempt that touched anything out of scope |
 | Verification | only the orchestrator runs checks, in the sandbox; a worker's claim to have tested is ignored |
@@ -114,8 +116,8 @@ others) is shown to the Reviewer and in `show`. It is advisory, never a gate.
 ## The local UI
 
 ```bash
-python3 -B -m four_roles ui              # prints a one-time URL and opens it
-python3 -B -m four_roles ui --read-only  # monitoring only: every action is refused
+python3 -B -m quadflow ui              # prints a one-time URL and opens it
+python3 -B -m quadflow ui --read-only  # monitoring only: every action is refused
 ```
 
 The UI is a viewer over the run directories with a few deliberate actions. It lists runs, shows each
@@ -170,7 +172,7 @@ Every handoff is hashed into `state.json`, and `status` recomputes the hashes.
 
 ## Commands
 
-All commands are `python3 -B -m four_roles COMMAND`.
+All commands are `python3 -B -m quadflow COMMAND`.
 
 | Command | Effect |
 |---|---|
@@ -227,7 +229,7 @@ project. None of them needed an engine change. A task directory holds the contra
   ticket's fault scenarios, so the ticket runs offline and the tests prove the contract is satisfiable.
 
 `profile_overrides` lets one profile serve many tickets: per-role `allowed_paths`, `checks`,
-`stage_checks` and `qa_check` from the contract replace the profile's. `python3 -B -m four_roles new
+`stage_checks` and `qa_check` from the contract replace the profile's. `python3 -B -m quadflow new
 --profile profiles/demo.json --task tasks/demo-04` is how the demo does it.
 
 Check kinds: `unittest` runs a flat folder of `test*.py` files through the counting runner, with an
@@ -257,7 +259,7 @@ secrets kept out of the working copy, and a judgement about letting a worker rea
 - Working copies live under `.runs/` inside this repo, below its `CLAUDE.md`. Claude Code reads
   `CLAUDE.md` files from the working directory's ancestors, and the result envelope does not say
   whether it did, so assume a worker may see this repo's `CLAUDE.md` and your user memory. The
-  content here is harmless for a worker. Set `FOUR_ROLES_RUNS_DIR` to a directory outside any repo to
+  content here is harmless for a worker. Set `QUADFLOW_RUNS_DIR` to a directory outside any repo to
   keep working copies away from project instructions, and keep secrets out of memory files.
 - The structured-output path was exercised live once, by a Scout. The parser also accepts a JSON
   report in the result text and labels which path it used in the handoff.

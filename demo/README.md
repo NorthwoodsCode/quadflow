@@ -23,19 +23,19 @@ From the parent project. Offline first, with scripted roles that apply the refer
 
 ```bash
 cd ..
-python3 -B -m four_roles new --profile profiles/demo.json --task tasks/demo-04 --scripted --id demo-04
-python3 -B -m four_roles auto demo-04
-python3 -B -m four_roles show demo-04
-python3 -B -m four_roles scenarios --profile profiles/demo.json --task tasks/demo-04
+python3 -B -m quadflow new --profile profiles/demo.json --task tasks/demo-04 --scripted --id demo-04
+python3 -B -m quadflow auto demo-04
+python3 -B -m quadflow show demo-04
+python3 -B -m quadflow scenarios --profile profiles/demo.json --task tasks/demo-04
 ```
 
 Then live, with Claude Code, which spends your subscription usage:
 
 ```bash
-python3 -B -m four_roles new --profile profiles/demo.json --task tasks/demo-01 --id live-01
-python3 -B -m four_roles stage live-01     # Scout only; read the handoff before continuing
-python3 -B -m four_roles auto live-01
-python3 -B -m four_roles patch live-01     # a git-applicable patch for this directory
+python3 -B -m quadflow new --profile profiles/demo.json --task tasks/demo-01 --id live-01
+python3 -B -m quadflow stage live-01     # Scout only; read the handoff before continuing
+python3 -B -m quadflow auto live-01
+python3 -B -m quadflow patch live-01     # a git-applicable patch for this directory
 ```
 
 The contract's `source` points at this directory, so a run copies it as it is on disk. Once this
@@ -63,10 +63,10 @@ The default offline run of every ticket is the happy path. The Reviewer catches 
 out-of-scope edit in row 04 and the spec drift in row 07 are scenarios, run with `--scenario`:
 
 ```bash
-python3 -B -m four_roles new --profile profiles/demo.json --task tasks/demo-02 --scripted --scenario bare-number --id s02
-python3 -B -m four_roles new --profile profiles/demo.json --task tasks/demo-04 --scripted --scenario builder-fixes-the-test --id s04
-python3 -B -m four_roles new --profile profiles/demo.json --task tasks/demo-07 --scripted --scenario spec-drift --id s07
-python3 -B -m four_roles new --profile profiles/demo.json --task tasks/demo-09 --scripted --scenario mutates-input --id s09
+python3 -B -m quadflow new --profile profiles/demo.json --task tasks/demo-02 --scripted --scenario bare-number --id s02
+python3 -B -m quadflow new --profile profiles/demo.json --task tasks/demo-04 --scripted --scenario builder-fixes-the-test --id s04
+python3 -B -m quadflow new --profile profiles/demo.json --task tasks/demo-07 --scripted --scenario spec-drift --id s07
+python3 -B -m quadflow new --profile profiles/demo.json --task tasks/demo-09 --scripted --scenario mutates-input --id s09
 ```
 
 In a live run those catches depend on the live Reviewer; the scenarios show what the orchestrator

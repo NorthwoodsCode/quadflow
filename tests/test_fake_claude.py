@@ -7,9 +7,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from four_roles import claude_cli
-from four_roles.engine import Engine, new_run
-from four_roles.roles import ClaudeCodeWorker
+from quadflow import claude_cli
+from quadflow.engine import Engine, new_run
+from quadflow.roles import ClaudeCodeWorker
 from tests.support import DirectVerifier, TempProject
 
 FAKE = r'''#!/usr/bin/env python3
@@ -60,8 +60,8 @@ class FakeClaudeCase(TempProject):
         self.fake.write_text(FAKE % {"flags": json.dumps(list(claude_cli.REQUIRED_FLAGS))})
         self.fake.chmod(self.fake.stat().st_mode | stat.S_IXUSR)
         (self.bin / "scripted.py").write_text((self.root / "tasks/greeting/scripted.py").read_text()
-                                              .replace("from four_roles.errors import Infrastructure\n", "")
-                                              .replace("from four_roles.roles import on_first_attempt\n",
+                                              .replace("from quadflow.errors import Infrastructure\n", "")
+                                              .replace("from quadflow.roles import on_first_attempt\n",
                                                        "def on_first_attempt(a, b):\n    return b\n"))
 
     def mode(self, value):

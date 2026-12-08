@@ -5,11 +5,11 @@ import os
 import unittest
 from pathlib import Path
 
-from four_roles.engine import Engine, lock, new_run, reset, run_path, write_json
-from four_roles.errors import Blocked, Infrastructure
-from four_roles.profile import ROLES, read_json
-from four_roles.roles import ScriptedWorker, load_scripted
-from four_roles.workspace import copy_tree, snapshot
+from quadflow.engine import Engine, lock, new_run, reset, run_path, write_json
+from quadflow.errors import Blocked, Infrastructure
+from quadflow.profile import ROLES, read_json
+from quadflow.roles import ScriptedWorker, load_scripted
+from quadflow.workspace import copy_tree, snapshot
 from tests.support import DirectVerifier, TempProject
 
 STILL_BUGGY = ('import sys\n\ndef greet(name=None):\n    return f"Hello, {name.strip() if name else \'World\'}!"\n\n'
@@ -371,7 +371,7 @@ class RoutingTests(EngineCase):
 
 class ScenarioTests(EngineCase):
     def test_every_greeting_scenario_runs_to_its_expected_end(self):
-        from four_roles.roles import scenario_names
+        from quadflow.roles import scenario_names
         expected = {"scope-violation": "AWAITING_HUMAN_APPROVAL", "half-fix": "AWAITING_HUMAN_APPROVAL",
                     "stubborn-builder": "FAILED", "weak-qa": "AWAITING_HUMAN_APPROVAL",
                     "wrong-test": "AWAITING_HUMAN_APPROVAL", "reviewer-rejects": "AWAITING_HUMAN_APPROVAL",

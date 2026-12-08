@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile
-        run: python3 -m compileall -q four_roles tests checks hooks
+        run: python3 -m compileall -q quadflow tests checks hooks
       - name: Fast tier
         run: make test
       - name: Loop tier (scripted roles, direct verifier, no model)

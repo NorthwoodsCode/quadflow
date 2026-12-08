@@ -12,7 +12,7 @@ That is why the acceptance checks, which never import worker code, are the gate 
 matters; unit evidence is supporting evidence and the Reviewer sees the raw output.
 
 Usage: python3 -I -B unit_runner.py ROOT FOLDER [--exclude FILE]...
-Prints exactly one line to stdout: FOUR_ROLES_UNIT_RESULT=<json>. Test output goes to stderr.
+Prints exactly one line to stdout: QUADFLOW_UNIT_RESULT=<json>. Test output goes to stderr.
 Convention: test files are FOLDER/test*.py; test methods are `def test*` inside classes; no
 test inheritance or dynamic test generation, since the count must match on disk. FOLDER may be
 nested (tests/qa). Excluded files are neither counted nor run: a contract uses this to carve a
@@ -26,7 +26,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-MARKER = "FOUR_ROLES_UNIT_RESULT="
+MARKER = "QUADFLOW_UNIT_RESULT="
 COUNT_KEYS = ("discovered", "tests_run", "failures", "errors", "skipped", "expected_failures",
               "unexpected_successes")
 
@@ -60,7 +60,7 @@ def main() -> int:
     elif evidence["ast_count"] == 0:
         evidence["reason"] = "no test methods found on disk"
     else:
-        with tempfile.TemporaryDirectory(prefix="four-roles-unit-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="quadflow-unit-") as tmp:
             result_path = os.path.join(tmp, "result.json")
             child = [sys.executable, "-I", "-B", str(Path(__file__).with_name("unit_child.py")),
                      str(root), folder, result_path]
