@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I ~/code/repos/quadflow/hooks/ownership_hook.py --work ~/quadflow-runs/live-demo-01/work --log ~/quadflow-runs/live-demo-01/attempts/03-QA-1/hook.log --allow 'tests/qa/*'",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

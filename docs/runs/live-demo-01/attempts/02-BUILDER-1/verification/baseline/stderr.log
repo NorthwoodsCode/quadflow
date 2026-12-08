@@ -1,0 +1,28 @@
+test_customer_name (test_cli.CommandLineTests.test_customer_name) ... ok
+test_discount (test_cli.CommandLineTests.test_discount) ... ok
+test_orders_list (test_cli.CommandLineTests.test_orders_list) ... ok
+test_unknown_order_exits_two (test_cli.CommandLineTests.test_unknown_order_exits_two) ... ok
+test_missing_name_is_guest (test_customers.CustomerNameTests.test_missing_name_is_guest) ... ok
+test_plain_name (test_customers.CustomerNameTests.test_plain_name) ... ok
+test_reserve_can_oversell (test_inventory.InventoryTests.test_reserve_can_oversell) ... ok
+test_reserve_does_not_change_the_input (test_inventory.InventoryTests.test_reserve_does_not_change_the_input) ... ok
+test_reserve_reduces_stock (test_inventory.InventoryTests.test_reserve_reduces_stock) ... ok
+test_healthy_stock_is_quiet (test_notifications.AlertTests.test_healthy_stock_is_quiet) ... ok
+test_low_stock_is_reported (test_notifications.AlertTests.test_low_stock_is_reported) ... ok
+test_sample_file_has_three_orders (test_orders.OrderTests.test_sample_file_has_three_orders) ... ok
+test_subtotal_sums_the_lines (test_orders.OrderTests.test_subtotal_sums_the_lines) ... ok
+test_unknown_order_raises (test_orders.OrderTests.test_unknown_order_raises) ... ok
+test_large_order_gets_ten_percent (test_pricing.DiscountTests.test_large_order_gets_ten_percent) ... ok
+test_small_order_pays_full_price (test_pricing.DiscountTests.test_small_order_pays_full_price) ... ok
+test_gold_above_two_thousand_dollars (test_pricing.LoyaltyTests.test_gold_above_two_thousand_dollars) ... ok
+test_new_customer_is_bronze (test_pricing.LoyaltyTests.test_new_customer_is_bronze) ... ok
+test_silver_at_five_hundred_dollars (test_pricing.LoyaltyTests.test_silver_at_five_hundred_dollars) ... ok
+test_full_return (test_refunds.RefundTests.test_full_return) ... ok
+test_one_third_returned (test_refunds.RefundTests.test_one_third_returned) ... ok
+test_returning_more_than_bought_is_rejected (test_refunds.RefundTests.test_returning_more_than_bought_is_rejected) ... ok
+test_every_line_is_picked_once (test_warehouse.PickListTests.test_every_line_is_picked_once) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.296s
+
+OK

@@ -261,8 +261,8 @@ secrets kept out of the working copy, and a judgement about letting a worker rea
   whether it did, so assume a worker may see this repo's `CLAUDE.md` and your user memory. The
   content here is harmless for a worker. Set `QUADFLOW_RUNS_DIR` to a directory outside any repo to
   keep working copies away from project instructions, and keep secrets out of memory files.
-- The structured-output path was exercised live once, by a Scout. The parser also accepts a JSON
-  report in the result text and labels which path it used in the handoff.
+- The structured-output path has run live on one full run of all four roles and one earlier Scout.
+  The parser also accepts a JSON report in the result text and labels which path it used in the handoff.
 - Tool and permission semantics belong to the installed Claude Code. `doctor` checks that the flags
   exist, not what they do on the day. Permission denials reported by the CLI are recorded in the
   handoff and listed by `show`.
@@ -278,11 +278,13 @@ secrets kept out of the working copy, and a judgement about letting a worker rea
 | 2026-11-09 | Adapter against a fake `claude` executable: stdin prompt, envelope, exit codes, timeout, result-text fallback | passes |
 | 2026-11-09 | First live worker: one read-only SCOUT stage on the greeting task, Claude Code 2.1.302, claude.ai login | PASSED in about 31 s of CLI time (33 s wall clock), 6 turns, report arrived as `structured_output`, no permission denials, hook not needed; the envelope is saved as `tests/fixtures/live_scout_result.json`. The CLI version is from that day's `doctor` output, which the tree does not keep |
 | 2026-11-09 | Demo project: the eight runnable tickets and four fault scenarios, offline through the real sandbox | all reach their designed end |
-| not yet | Live BUILDER, QA and REVIEWER stages | the hook and the revert gate have only run against scripted and fake workers |
+| 2026-12-08 | First full live run: demo ticket 01 (trim customer names) through SCOUT, BUILDER, QA and REVIEWER with `profiles/demo-sonnet.json` (Sonnet on every role), Claude Code 2.1.302, claude.ai login, working copies outside the repository via `QUADFLOW_RUNS_DIR` | AWAITING_HUMAN_APPROVAL after 4 sessions, 22 turns, 36 s of CLI time (41 s wall clock) and $0.17 at list price; every report arrived as `structured_output`; the hook allowed the Builder's one edit and the QA's one new file, both in scope, and denied nothing; no CLI permission denials; baseline 23/23, acceptance 6/6, QA 8/8, and 5 of the 8 QA tests fail on the original; the Reviewer passed on the exact snapshot. The record is `docs/runs/live-demo-01/` |
+| not yet | A live worker writing outside its scope | the hook's deny and the revert gate have fired only against scripted and fake workers; in the live run every write was in scope |
 
-The live Scout ran on the account's default model and the CLI reported a list-price cost of about
-thirty cents for that one session. Set `model` per role in the profile, for example `"model": "sonnet"`
-for Scout and QA, to spend less per run.
+The first live Scout ran on the account's default model and the CLI reported a list-price cost of about
+thirty cents for that one session. The full run on 2026-12-08 used `profiles/demo-sonnet.json`, which
+sets `"model": "sonnet"` on every role, and cost $0.17 for all four sessions. Set `model` per role in
+the profile to choose where to spend.
 
 ## Tests
 

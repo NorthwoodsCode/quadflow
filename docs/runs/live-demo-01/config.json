@@ -1,0 +1,94 @@
+{
+  "provider": "claude",
+  "task": "tasks/demo-01",
+  "roles": {
+    "SCOUT": {
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "allowed_paths": [],
+      "model": "sonnet",
+      "effort": null
+    },
+    "BUILDER": {
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Edit",
+        "Write"
+      ],
+      "allowed_paths": [
+        "shop/customers.py"
+      ],
+      "model": "sonnet",
+      "effort": null
+    },
+    "QA": {
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Edit",
+        "Write"
+      ],
+      "allowed_paths": [
+        "tests/qa/*"
+      ],
+      "model": "sonnet",
+      "effort": null
+    },
+    "REVIEWER": {
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "allowed_paths": [],
+      "model": "sonnet",
+      "effort": null
+    }
+  },
+  "checks": {
+    "baseline": {
+      "kind": "unittest",
+      "folder": "tests"
+    },
+    "acceptance": {
+      "kind": "acceptance",
+      "script": "acceptance.py"
+    },
+    "qa": {
+      "kind": "unittest",
+      "folder": "tests/qa"
+    }
+  },
+  "stage_checks": {
+    "BUILDER": [
+      "baseline",
+      "acceptance"
+    ],
+    "QA": [
+      "baseline",
+      "acceptance",
+      "qa"
+    ],
+    "REVIEWER": [
+      "baseline",
+      "acceptance",
+      "qa"
+    ]
+  },
+  "qa_check": "qa",
+  "qa_tests_must_fail_on_template": true,
+  "limits": {
+    "worker_timeout_seconds": 900,
+    "check_timeout_seconds": 120,
+    "max_repair_cycles": 2,
+    "max_invocations": 10
+  },
+  "require_subscription_auth": true,
+  "_task_dir": "tasks/demo-01"
+}

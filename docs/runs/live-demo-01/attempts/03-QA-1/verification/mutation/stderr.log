@@ -1,0 +1,72 @@
+test_cli_padded (test_trim_names.TrimNameCliTests.test_cli_padded) ... FAIL
+test_empty_is_guest (test_trim_names.TrimNameTests.test_empty_is_guest) ... ok
+test_inner_space_kept (test_trim_names.TrimNameTests.test_inner_space_kept) ... FAIL
+test_none_is_guest (test_trim_names.TrimNameTests.test_none_is_guest) ... ok
+test_padded_is_stripped (test_trim_names.TrimNameTests.test_padded_is_stripped) ... FAIL
+test_plain_unchanged (test_trim_names.TrimNameTests.test_plain_unchanged) ... ok
+test_tabs_and_newlines_stripped (test_trim_names.TrimNameTests.test_tabs_and_newlines_stripped) ... FAIL
+test_whitespace_is_guest (test_trim_names.TrimNameTests.test_whitespace_is_guest) ... FAIL
+
+======================================================================
+FAIL: test_cli_padded (test_trim_names.TrimNameCliTests.test_cli_padded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/qa/test_trim_names.py", line 38, in test_cli_padded
+    self.assertEqual(result.stdout, "Ada\n")
+AssertionError: '  Ada  \n' != 'Ada\n'
+-   Ada  
++ Ada
+
+
+======================================================================
+FAIL: test_inner_space_kept (test_trim_names.TrimNameTests.test_inner_space_kept)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/qa/test_trim_names.py", line 22, in test_inner_space_kept
+    self.assertEqual(display_name(" Ada  Okafor "), "Ada  Okafor")
+AssertionError: ' Ada  Okafor ' != 'Ada  Okafor'
+-  Ada  Okafor 
+? -           -
++ Ada  Okafor
+
+
+======================================================================
+FAIL: test_padded_is_stripped (test_trim_names.TrimNameTests.test_padded_is_stripped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/qa/test_trim_names.py", line 16, in test_padded_is_stripped
+    self.assertEqual(display_name("  Ada Okafor  "), "Ada Okafor")
+AssertionError: '  Ada Okafor  ' != 'Ada Okafor'
+-   Ada Okafor  
+? --          --
++ Ada Okafor
+
+
+======================================================================
+FAIL: test_tabs_and_newlines_stripped (test_trim_names.TrimNameTests.test_tabs_and_newlines_stripped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/qa/test_trim_names.py", line 19, in test_tabs_and_newlines_stripped
+    self.assertEqual(display_name("\t Ada\n"), "Ada")
+AssertionError: '\t Ada\n' != 'Ada'
+- 	 Ada
+? --
++ Ada
+- 
+
+
+======================================================================
+FAIL: test_whitespace_is_guest (test_trim_names.TrimNameTests.test_whitespace_is_guest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/qa/test_trim_names.py", line 28, in test_whitespace_is_guest
+    self.assertEqual(display_name("   "), "Guest")
+AssertionError: '   ' != 'Guest'
+-    
++ Guest
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.064s
+
+FAILED (failures=5)

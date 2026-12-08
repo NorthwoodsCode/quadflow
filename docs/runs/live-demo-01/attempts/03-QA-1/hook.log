@@ -1,0 +1,1 @@
+{"decision": "allow", "path": "tests/qa/test_trim_names.py", "reason": "within allowed paths", "tool": "Write"}

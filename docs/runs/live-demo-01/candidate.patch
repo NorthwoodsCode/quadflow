@@ -1,0 +1,54 @@
+diff --git a/shop/customers.py b/shop/customers.py
+index 8bf5a1a..abc2c0b 100644
+--- a/shop/customers.py
++++ b/shop/customers.py
+@@ -4,4 +4,4 @@ from __future__ import annotations
+ 
+ def display_name(name: str | None) -> str:
+     """The name to greet a customer by. Anonymous customers are greeted as Guest."""
+-    return name or "Guest"
++    return (name or "").strip() or "Guest"
+diff --git a/tests/qa/test_trim_names.py b/tests/qa/test_trim_names.py
+new file mode 100644
+index 0000000..419fe99
+--- /dev/null
++++ b/tests/qa/test_trim_names.py
+@@ -0,0 +1,38 @@
++import subprocess
++import sys
++import unittest
++from pathlib import Path
++
++from shop.customers import display_name
++
++ROOT = Path(__file__).resolve().parents[2]
++
++
++class TrimNameTests(unittest.TestCase):
++    def test_plain_unchanged(self):
++        self.assertEqual(display_name("Ada Okafor"), "Ada Okafor")
++
++    def test_padded_is_stripped(self):
++        self.assertEqual(display_name("  Ada Okafor  "), "Ada Okafor")
++
++    def test_tabs_and_newlines_stripped(self):
++        self.assertEqual(display_name("\t Ada\n"), "Ada")
++
++    def test_inner_space_kept(self):
++        self.assertEqual(display_name(" Ada  Okafor "), "Ada  Okafor")
++
++    def test_empty_is_guest(self):
++        self.assertEqual(display_name(""), "Guest")
++
++    def test_whitespace_is_guest(self):
++        self.assertEqual(display_name("   "), "Guest")
++
++    def test_none_is_guest(self):
++        self.assertEqual(display_name(None), "Guest")
++
++
++class TrimNameCliTests(unittest.TestCase):
++    def test_cli_padded(self):
++        result = subprocess.run([sys.executable, "-B", "-m", "shop", "customers", "name", "  Ada  "],
++                                capture_output=True, text=True, cwd=ROOT, timeout=30)
++        self.assertEqual(result.stdout, "Ada\n")

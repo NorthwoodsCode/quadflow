@@ -1,0 +1,217 @@
+{
+  "attempt": 1,
+  "role": "BUILDER",
+  "provider": "claude",
+  "invocation": 2,
+  "report": {
+    "nonce": "32238aebb95145e1a6fc81b5457517e5",
+    "outcome": "PASSED",
+    "summary": "display_name now strips surrounding whitespace and falls back to Guest when the result is empty or the name is None.",
+    "findings": [
+      "shop/customers.py:7 changed from `return name or \"Guest\"` to `return (name or \"\").strip() or \"Guest\"`.",
+      "Plain names are unchanged and interior whitespace is left alone.",
+      "The CLI passes the name to display_name, so it needs no change."
+    ],
+    "evidence": [
+      "Read shop/customers.py",
+      "Edited shop/customers.py",
+      "Did not run any checks; the orchestrator runs them."
+    ],
+    "repair_target": "NONE",
+    "blocking_issues": [],
+    "changed_files": [
+      "shop/customers.py"
+    ]
+  },
+  "runtime": {
+    "real_model_request": "COMPLETED",
+    "seconds": 7.0,
+    "hook_decisions": [
+      {
+        "decision": "allow",
+        "path": "shop/customers.py",
+        "reason": "within allowed paths",
+        "tool": "Edit"
+      }
+    ],
+    "session_id": "82233c46-2e28-4fee-a478-04a322385d8a",
+    "num_turns": 4,
+    "duration_ms": 5816,
+    "total_cost_usd": 0.039370499999999996,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 7838,
+      "cache_read_input_tokens": 15065,
+      "output_tokens": 650,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 7838,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 420,
+          "cache_read_input_tokens": 7623,
+          "cache_creation_input_tokens": 215,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 215
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "permission_denials": [],
+    "structured_output_source": "structured_output"
+  },
+  "changed_files": [
+    "shop/customers.py"
+  ],
+  "scope_violations": [],
+  "reverted": [],
+  "tripwire": [],
+  "verification": {
+    "snapshot": "0d99109bef6e40a98024fa43d0cb51c633eb676021317651739981e42f13ba99",
+    "checks": {
+      "baseline": {
+        "name": "baseline",
+        "kind": "unittest",
+        "argv": [
+          "/usr/bin/python3",
+          "-I",
+          "-B",
+          "/checks/unit_runner.py",
+          "/work",
+          "tests"
+        ],
+        "exit_code": 0,
+        "stdout": "QUADFLOW_UNIT_RESULT={\"ast_count\": 23, \"child_exit\": 0, \"completed\": true, \"counts\": {\"discovered\": 23, \"errors\": 0, \"expected_failures\": 0, \"failures\": 0, \"skipped\": 0, \"tests_run\": 23, \"unexpected_successes\": 0}, \"folder\": \"tests\", \"passed\": true, \"reason\": \"\"}\n",
+        "stderr": "test_customer_name (test_cli.CommandLineTests.test_customer_name) ... ok\ntest_discount (test_cli.CommandLineTests.test_discount) ... ok\ntest_orders_list (test_cli.CommandLineTests.test_orders_list) ... ok\ntest_unknown_order_exits_two (test_cli.CommandLineTests.test_unknown_order_exits_two) ... ok\ntest_missing_name_is_guest (test_customers.CustomerNameTests.test_missing_name_is_guest) ... ok\ntest_plain_name (test_customers.CustomerNameTests.test_plain_name) ... ok\ntest_reserve_can_oversell (test_inventory.InventoryTests.test_reserve_can_oversell) ... ok\ntest_reserve_does_not_change_the_input (test_inventory.InventoryTests.test_reserve_does_not_change_the_input) ... ok\ntest_reserve_reduces_stock (test_inventory.InventoryTests.test_reserve_reduces_stock) ... ok\ntest_healthy_stock_is_quiet (test_notifications.AlertTests.test_healthy_stock_is_quiet) ... ok\ntest_low_stock_is_reported (test_notifications.AlertTests.test_low_stock_is_reported) ... ok\ntest_sample_file_has_three_orders (test_orders.OrderTests.test_sample_file_has_three_orders) ... ok\ntest_subtotal_sums_the_lines (test_orders.OrderTests.test_subtotal_sums_the_lines) ... ok\ntest_unknown_order_raises (test_orders.OrderTests.test_unknown_order_raises) ... ok\ntest_large_order_gets_ten_percent (test_pricing.DiscountTests.test_large_order_gets_ten_percent) ... ok\ntest_small_order_pays_full_price (test_pricing.DiscountTests.test_small_order_pays_full_price) ... ok\ntest_gold_above_two_thousand_dollars (test_pricing.LoyaltyTests.test_gold_above_two_thousand_dollars) ... ok\ntest_new_customer_is_bronze (test_pricing.LoyaltyTests.test_new_customer_is_bronze) ... ok\ntest_silver_at_five_hundred_dollars (test_pricing.LoyaltyTests.test_silver_at_five_hundred_dollars) ... ok\ntest_full_return (test_refunds.RefundTests.test_full_return) ... ok\ntest_one_third_returned (test_refunds.RefundTests.test_one_third_returned) ... ok\ntest_returning_more_than_bought_is_rejected (test_refunds.RefundTests.test_returning_more_than_bought_is_rejected) ... ok\ntest_every_line_is_picked_once (test_warehouse.PickListTests.test_every_line_is_picked_once) ... ok\n\n----------------------------------------------------------------------\nRan 23 tests in 0.296s\n\nOK\n",
+        "evidence": {
+          "ast_count": 23,
+          "child_exit": 0,
+          "completed": true,
+          "counts": {
+            "discovered": 23,
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests_run": 23,
+            "unexpected_successes": 0
+          },
+          "folder": "tests",
+          "passed": true,
+          "reason": ""
+        },
+        "passed": true,
+        "evidence_error": null
+      },
+      "acceptance": {
+        "name": "acceptance",
+        "kind": "acceptance",
+        "argv": [
+          "/usr/bin/python3",
+          "-I",
+          "-B",
+          "/task_checks/acceptance.py",
+          "/work",
+          "/checks"
+        ],
+        "exit_code": 0,
+        "stdout": "[{\"name\": \"plain\", \"expected\": \"Ada Okafor\", \"observed\": {\"value\": \"Ada Okafor\", \"type\": \"str\", \"args_after\": [\"Ada Okafor\"]}, \"passed\": true}, {\"name\": \"padded\", \"expected\": \"Ada Okafor\", \"observed\": {\"value\": \"Ada Okafor\", \"type\": \"str\", \"args_after\": [\"  Ada Okafor  \"]}, \"passed\": true}, {\"name\": \"empty\", \"expected\": \"Guest\", \"observed\": {\"value\": \"Guest\", \"type\": \"str\", \"args_after\": [\"\"]}, \"passed\": true}, {\"name\": \"whitespace\", \"expected\": \"Guest\", \"observed\": {\"value\": \"Guest\", \"type\": \"str\", \"args_after\": [\"   \"]}, \"passed\": true}, {\"name\": \"none\", \"expected\": \"Guest\", \"observed\": {\"value\": \"Guest\", \"type\": \"str\", \"args_after\": [null]}, \"passed\": true}, {\"name\": \"cli_padded\", \"expected\": \"Ada\\n\", \"cli_stdout\": \"Ada\\n\", \"cli_stderr\": \"\", \"cli_exit\": 0, \"passed\": true}]\n",
+        "stderr": "",
+        "evidence": [
+          {
+            "name": "plain",
+            "expected": "Ada Okafor",
+            "observed": {
+              "value": "Ada Okafor",
+              "type": "str",
+              "args_after": [
+                "Ada Okafor"
+              ]
+            },
+            "passed": true
+          },
+          {
+            "name": "padded",
+            "expected": "Ada Okafor",
+            "observed": {
+              "value": "Ada Okafor",
+              "type": "str",
+              "args_after": [
+                "  Ada Okafor  "
+              ]
+            },
+            "passed": true
+          },
+          {
+            "name": "empty",
+            "expected": "Guest",
+            "observed": {
+              "value": "Guest",
+              "type": "str",
+              "args_after": [
+                ""
+              ]
+            },
+            "passed": true
+          },
+          {
+            "name": "whitespace",
+            "expected": "Guest",
+            "observed": {
+              "value": "Guest",
+              "type": "str",
+              "args_after": [
+                "   "
+              ]
+            },
+            "passed": true
+          },
+          {
+            "name": "none",
+            "expected": "Guest",
+            "observed": {
+              "value": "Guest",
+              "type": "str",
+              "args_after": [
+                null
+              ]
+            },
+            "passed": true
+          },
+          {
+            "name": "cli_padded",
+            "expected": "Ada\n",
+            "cli_stdout": "Ada\n",
+            "cli_stderr": "",
+            "cli_exit": 0,
+            "passed": true
+          }
+        ],
+        "passed": true,
+        "evidence_error": null
+      }
+    },
+    "passed": true
+  },
+  "outcome": "PASSED",
+  "reason": "display_name now strips surrounding whitespace and falls back to Guest when the result is empty or the name is None.",
+  "notes": []
+}

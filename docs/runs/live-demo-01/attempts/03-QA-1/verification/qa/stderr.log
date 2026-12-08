@@ -1,0 +1,13 @@
+test_cli_padded (test_trim_names.TrimNameCliTests.test_cli_padded) ... ok
+test_empty_is_guest (test_trim_names.TrimNameTests.test_empty_is_guest) ... ok
+test_inner_space_kept (test_trim_names.TrimNameTests.test_inner_space_kept) ... ok
+test_none_is_guest (test_trim_names.TrimNameTests.test_none_is_guest) ... ok
+test_padded_is_stripped (test_trim_names.TrimNameTests.test_padded_is_stripped) ... ok
+test_plain_unchanged (test_trim_names.TrimNameTests.test_plain_unchanged) ... ok
+test_tabs_and_newlines_stripped (test_trim_names.TrimNameTests.test_tabs_and_newlines_stripped) ... ok
+test_whitespace_is_guest (test_trim_names.TrimNameTests.test_whitespace_is_guest) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.063s
+
+OK

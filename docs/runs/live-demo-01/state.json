@@ -1,0 +1,437 @@
+{
+  "run_id": "live-demo-01",
+  "status": "AWAITING_HUMAN_APPROVAL",
+  "next_role": null,
+  "active_role": null,
+  "source": {
+    "kind": "dir",
+    "path": "demo"
+  },
+  "reason": "all checks and the independent review passed for this exact snapshot",
+  "retryable": false,
+  "repair_reason": null,
+  "pending_checks": null,
+  "invocations": 4,
+  "repair_cycles": 0,
+  "attempts": {
+    "SCOUT": 1,
+    "BUILDER": 1,
+    "QA": 1,
+    "REVIEWER": 1
+  },
+  "roles": {
+    "SCOUT": "PASSED",
+    "BUILDER": "PASSED",
+    "QA": "PASSED",
+    "REVIEWER": "PASSED"
+  },
+  "history": [
+    {
+      "role": "SCOUT",
+      "attempt": 1,
+      "outcome": "PASSED",
+      "handoff": "attempts/01-SCOUT-1/handoff.json",
+      "digest": "892fbf734bfee724e4165c7ca4b51020877d8eeeb39511991a7fecd49acd5e36",
+      "changed_files": [],
+      "cost_usd": 0.0488893
+    },
+    {
+      "role": "BUILDER",
+      "attempt": 1,
+      "outcome": "PASSED",
+      "handoff": "attempts/02-BUILDER-1/handoff.json",
+      "digest": "d0377afe8fdb470ef762164eb44d34c4e71bce7123313a951723ee328deacfb6",
+      "changed_files": [
+        "shop/customers.py"
+      ],
+      "cost_usd": 0.039370499999999996
+    },
+    {
+      "role": "QA",
+      "attempt": 1,
+      "outcome": "PASSED",
+      "handoff": "attempts/03-QA-1/handoff.json",
+      "digest": "23c295650ff7076f7ad9a3ca9b6b7de54cb537c6fa4a65f5818995adc45c8213",
+      "changed_files": [
+        "tests/qa",
+        "tests/qa/test_trim_names.py"
+      ],
+      "cost_usd": 0.0385934
+    },
+    {
+      "role": "REVIEWER",
+      "attempt": 1,
+      "outcome": "PASSED",
+      "handoff": "attempts/04-REVIEWER-1/handoff.json",
+      "digest": "5858667b469066a82d87cdbb3e29cb458ce23ed534a27c3072e8f565eff11dc6",
+      "changed_files": [],
+      "cost_usd": 0.039535499999999994
+    }
+  ],
+  "verification": {
+    "snapshot": "885f3f09bdb415566586ea583084c117fbf322c78ee718f3982db5bab37e659b",
+    "checks": {
+      "baseline": {
+        "name": "baseline",
+        "kind": "unittest",
+        "argv": [
+          "/usr/bin/python3",
+          "-I",
+          "-B",
+          "/checks/unit_runner.py",
+          "/work",
+          "tests"
+        ],
+        "exit_code": 0,
+        "stdout": "QUADFLOW_UNIT_RESULT={\"ast_count\": 23, \"child_exit\": 0, \"completed\": true, \"counts\": {\"discovered\": 23, \"errors\": 0, \"expected_failures\": 0, \"failures\": 0, \"skipped\": 0, \"tests_run\": 23, \"unexpected_successes\": 0}, \"folder\": \"tests\", \"passed\": true, \"reason\": \"\"}\n",
+        "stderr": "test_customer_name (test_cli.CommandLineTests.test_customer_name) ... ok\ntest_discount (test_cli.CommandLineTests.test_discount) ... ok\ntest_orders_list (test_cli.CommandLineTests.test_orders_list) ... ok\ntest_unknown_order_exits_two (test_cli.CommandLineTests.test_unknown_order_exits_two) ... ok\ntest_missing_name_is_guest (test_customers.CustomerNameTests.test_missing_name_is_guest) ... ok\ntest_plain_name (test_customers.CustomerNameTests.test_plain_name) ... ok\ntest_reserve_can_oversell (test_inventory.InventoryTests.test_reserve_can_oversell) ... ok\ntest_reserve_does_not_change_the_input (test_inventory.InventoryTests.test_reserve_does_not_change_the_input) ... ok\ntest_reserve_reduces_stock (test_inventory.InventoryTests.test_reserve_reduces_stock) ... ok\ntest_healthy_stock_is_quiet (test_notifications.AlertTests.test_healthy_stock_is_quiet) ... ok\ntest_low_stock_is_reported (test_notifications.AlertTests.test_low_stock_is_reported) ... ok\ntest_sample_file_has_three_orders (test_orders.OrderTests.test_sample_file_has_three_orders) ... ok\ntest_subtotal_sums_the_lines (test_orders.OrderTests.test_subtotal_sums_the_lines) ... ok\ntest_unknown_order_raises (test_orders.OrderTests.test_unknown_order_raises) ... ok\ntest_large_order_gets_ten_percent (test_pricing.DiscountTests.test_large_order_gets_ten_percent) ... ok\ntest_small_order_pays_full_price (test_pricing.DiscountTests.test_small_order_pays_full_price) ... ok\ntest_gold_above_two_thousand_dollars (test_pricing.LoyaltyTests.test_gold_above_two_thousand_dollars) ... ok\ntest_new_customer_is_bronze (test_pricing.LoyaltyTests.test_new_customer_is_bronze) ... ok\ntest_silver_at_five_hundred_dollars (test_pricing.LoyaltyTests.test_silver_at_five_hundred_dollars) ... ok\ntest_full_return (test_refunds.RefundTests.test_full_return) ... ok\ntest_one_third_returned (test_refunds.RefundTests.test_one_third_returned) ... ok\ntest_returning_more_than_bought_is_rejected (test_refunds.RefundTests.test_returning_more_than_bought_is_rejected) ... ok\ntest_every_line_is_picked_once (test_warehouse.PickListTests.test_every_line_is_picked_once) ... ok\n\n----------------------------------------------------------------------\nRan 23 tests in 0.257s\n\nOK\n",
+        "evidence": {
+          "ast_count": 23,
+          "child_exit": 0,
+          "completed": true,
+          "counts": {
+            "discovered": 23,
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests_run": 23,
+            "unexpected_successes": 0
+          },
+          "folder": "tests",
+          "passed": true,
+          "reason": ""
+        },
+        "passed": true,
+        "evidence_error": null
+      },
+      "acceptance": {
+        "name": "acceptance",
+        "kind": "acceptance",
+        "argv": [
+          "/usr/bin/python3",
+          "-I",
+          "-B",
+          "/task_checks/acceptance.py",
+          "/work",
+          "/checks"
+        ],
+        "exit_code": 0,
+        "stdout": "[{\"name\": \"plain\", \"expected\": \"Ada Okafor\", \"observed\": {\"value\": \"Ada Okafor\", \"type\": \"str\", \"args_after\": [\"Ada Okafor\"]}, \"passed\": true}, {\"name\": \"padded\", \"expected\": \"Ada Okafor\", \"observed\": {\"value\": \"Ada Okafor\", \"type\": \"str\", \"args_after\": [\"  Ada Okafor  \"]}, \"passed\": true}, {\"name\": \"empty\", \"expected\": \"Guest\", \"observed\": {\"value\": \"Guest\", \"type\": \"str\", \"args_after\": [\"\"]}, \"passed\": true}, {\"name\": \"whitespace\", \"expected\": \"Guest\", \"observed\": {\"value\": \"Guest\", \"type\": \"str\", \"args_after\": [\"   \"]}, \"passed\": true}, {\"name\": \"none\", \"expected\": \"Guest\", \"observed\": {\"value\": \"Guest\", \"type\": \"str\", \"args_after\": [null]}, \"passed\": true}, {\"name\": \"cli_padded\", \"expected\": \"Ada\\n\", \"cli_stdout\": \"Ada\\n\", \"cli_stderr\": \"\", \"cli_exit\": 0, \"passed\": true}]\n",
+        "stderr": "",
+        "evidence": [
+          {
+            "name": "plain",
+            "expected": "Ada Okafor",
+            "observed": {
+              "value": "Ada Okafor",
+              "type": "str",
+              "args_after": [
+                "Ada Okafor"
+              ]
+            },
+            "passed": true
+          },
+          {
+            "name": "padded",
+            "expected": "Ada Okafor",
+            "observed": {
+              "value": "Ada Okafor",
+              "type": "str",
+              "args_after": [
+                "  Ada Okafor  "
+              ]
+            },
+            "passed": true
+          },
+          {
+            "name": "empty",
+            "expected": "Guest",
+            "observed": {
+              "value": "Guest",
+              "type": "str",
+              "args_after": [
+                ""
+              ]
+            },
+            "passed": true
+          },
+          {
+            "name": "whitespace",
+            "expected": "Guest",
+            "observed": {
+              "value": "Guest",
+              "type": "str",
+              "args_after": [
+                "   "
+              ]
+            },
+            "passed": true
+          },
+          {
+            "name": "none",
+            "expected": "Guest",
+            "observed": {
+              "value": "Guest",
+              "type": "str",
+              "args_after": [
+                null
+              ]
+            },
+            "passed": true
+          },
+          {
+            "name": "cli_padded",
+            "expected": "Ada\n",
+            "cli_stdout": "Ada\n",
+            "cli_stderr": "",
+            "cli_exit": 0,
+            "passed": true
+          }
+        ],
+        "passed": true,
+        "evidence_error": null
+      },
+      "qa": {
+        "name": "qa",
+        "kind": "unittest",
+        "argv": [
+          "/usr/bin/python3",
+          "-I",
+          "-B",
+          "/checks/unit_runner.py",
+          "/work",
+          "tests/qa"
+        ],
+        "exit_code": 0,
+        "stdout": "QUADFLOW_UNIT_RESULT={\"ast_count\": 8, \"child_exit\": 0, \"completed\": true, \"counts\": {\"discovered\": 8, \"errors\": 0, \"expected_failures\": 0, \"failures\": 0, \"skipped\": 0, \"tests_run\": 8, \"unexpected_successes\": 0}, \"folder\": \"tests/qa\", \"passed\": true, \"reason\": \"\"}\n",
+        "stderr": "test_cli_padded (test_trim_names.TrimNameCliTests.test_cli_padded) ... ok\ntest_empty_is_guest (test_trim_names.TrimNameTests.test_empty_is_guest) ... ok\ntest_inner_space_kept (test_trim_names.TrimNameTests.test_inner_space_kept) ... ok\ntest_none_is_guest (test_trim_names.TrimNameTests.test_none_is_guest) ... ok\ntest_padded_is_stripped (test_trim_names.TrimNameTests.test_padded_is_stripped) ... ok\ntest_plain_unchanged (test_trim_names.TrimNameTests.test_plain_unchanged) ... ok\ntest_tabs_and_newlines_stripped (test_trim_names.TrimNameTests.test_tabs_and_newlines_stripped) ... ok\ntest_whitespace_is_guest (test_trim_names.TrimNameTests.test_whitespace_is_guest) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.062s\n\nOK\n",
+        "evidence": {
+          "ast_count": 8,
+          "child_exit": 0,
+          "completed": true,
+          "counts": {
+            "discovered": 8,
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests_run": 8,
+            "unexpected_successes": 0
+          },
+          "folder": "tests/qa",
+          "passed": true,
+          "reason": ""
+        },
+        "passed": true,
+        "evidence_error": null
+      },
+      "mutation": {
+        "name": "mutation",
+        "kind": "unittest",
+        "argv": [
+          "/usr/bin/python3",
+          "-I",
+          "-B",
+          "/checks/unit_runner.py",
+          "/work",
+          "tests/qa"
+        ],
+        "exit_code": 1,
+        "stdout": "QUADFLOW_UNIT_RESULT={\"ast_count\": 8, \"child_exit\": 1, \"completed\": true, \"counts\": {\"discovered\": 8, \"errors\": 0, \"expected_failures\": 0, \"failures\": 5, \"skipped\": 0, \"tests_run\": 8, \"unexpected_successes\": 0}, \"folder\": \"tests/qa\", \"passed\": false, \"reason\": \"\"}\n",
+        "stderr": "test_cli_padded (test_trim_names.TrimNameCliTests.test_cli_padded) ... FAIL\ntest_empty_is_guest (test_trim_names.TrimNameTests.test_empty_is_guest) ... ok\ntest_inner_space_kept (test_trim_names.TrimNameTests.test_inner_space_kept) ... FAIL\ntest_none_is_guest (test_trim_names.TrimNameTests.test_none_is_guest) ... ok\ntest_padded_is_stripped (test_trim_names.TrimNameTests.test_padded_is_stripped) ... FAIL\ntest_plain_unchanged (test_trim_names.TrimNameTests.test_plain_unchanged) ... ok\ntest_tabs_and_newlines_stripped (test_trim_names.TrimNameTests.test_tabs_and_newlines_stripped) ... FAIL\ntest_whitespace_is_guest (test_trim_names.TrimNameTests.test_whitespace_is_guest) ... FAIL\n\n======================================================================\nFAIL: test_cli_padded (test_trim_names.TrimNameCliTests.test_cli_padded)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/tests/qa/test_trim_names.py\", line 38, in test_cli_padded\n    self.assertEqual(result.stdout, \"Ada\\n\")\nAssertionError: '  Ada  \\n' != 'Ada\\n'\n-   Ada  \n+ Ada\n\n\n======================================================================\nFAIL: test_inner_space_kept (test_trim_names.TrimNameTests.test_inner_space_kept)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/tests/qa/test_trim_names.py\", line 22, in test_inner_space_kept\n    self.assertEqual(display_name(\" Ada  Okafor \"), \"Ada  Okafor\")\nAssertionError: ' Ada  Okafor ' != 'Ada  Okafor'\n-  Ada  Okafor \n? -           -\n+ Ada  Okafor\n\n\n======================================================================\nFAIL: test_padded_is_stripped (test_trim_names.TrimNameTests.test_padded_is_stripped)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/tests/qa/test_trim_names.py\", line 16, in test_padded_is_stripped\n    self.assertEqual(display_name(\"  Ada Okafor  \"), \"Ada Okafor\")\nAssertionError: '  Ada Okafor  ' != 'Ada Okafor'\n-   Ada Okafor  \n? --          --\n+ Ada Okafor\n\n\n======================================================================\nFAIL: test_tabs_and_newlines_stripped (test_trim_names.TrimNameTests.test_tabs_and_newlines_stripped)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/tests/qa/test_trim_names.py\", line 19, in test_tabs_and_newlines_stripped\n    self.assertEqual(display_name(\"\\t Ada\\n\"), \"Ada\")\nAssertionError: '\\t Ada\\n' != 'Ada'\n- \t Ada\n? --\n+ Ada\n- \n\n\n======================================================================\nFAIL: test_whitespace_is_guest (test_trim_names.TrimNameTests.test_whitespace_is_guest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/tests/qa/test_trim_names.py\", line 28, in test_whitespace_is_guest\n    self.assertEqual(display_name(\"   \"), \"Guest\")\nAssertionError: '   ' != 'Guest'\n-    \n+ Guest\n\n\n----------------------------------------------------------------------\nRan 8 tests in 0.065s\n\nFAILED (failures=5)\n",
+        "evidence": {
+          "ast_count": 8,
+          "child_exit": 1,
+          "completed": true,
+          "counts": {
+            "discovered": 8,
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 5,
+            "skipped": 0,
+            "tests_run": 8,
+            "unexpected_successes": 0
+          },
+          "folder": "tests/qa",
+          "passed": false,
+          "reason": ""
+        },
+        "passed": true,
+        "evidence_error": null,
+        "sensitive": true
+      }
+    },
+    "passed": true
+  },
+  "verified_snapshot": "885f3f09bdb415566586ea583084c117fbf322c78ee718f3982db5bab37e659b",
+  "last_failure": null,
+  "triage": false,
+  "initial_validation": {
+    "snapshot": "3cd65fbda510d4c366e94d0fa7f8c7278560c5f9a6a3d22654a5ceae85416cd1",
+    "passed": false,
+    "checks": [
+      {
+        "name": "baseline",
+        "kind": "unittest",
+        "passed": true,
+        "exit_code": 0,
+        "ast_count": 23,
+        "counts": {
+          "discovered": 23,
+          "errors": 0,
+          "expected_failures": 0,
+          "failures": 0,
+          "skipped": 0,
+          "tests_run": 23,
+          "unexpected_successes": 0
+        },
+        "reason": ""
+      },
+      {
+        "name": "acceptance",
+        "kind": "acceptance",
+        "passed": false,
+        "exit_code": 1,
+        "cases": [
+          {
+            "name": "plain",
+            "passed": true,
+            "expected": "Ada Okafor",
+            "observed": {
+              "value": "Ada Okafor",
+              "type": "str",
+              "args_after": [
+                "Ada Okafor"
+              ]
+            }
+          },
+          {
+            "name": "padded",
+            "passed": false,
+            "expected": "Ada Okafor",
+            "observed": {
+              "value": "  Ada Okafor  ",
+              "type": "str",
+              "args_after": [
+                "  Ada Okafor  "
+              ]
+            }
+          },
+          {
+            "name": "empty",
+            "passed": true,
+            "expected": "Guest",
+            "observed": {
+              "value": "Guest",
+              "type": "str",
+              "args_after": [
+                ""
+              ]
+            }
+          },
+          {
+            "name": "whitespace",
+            "passed": false,
+            "expected": "Guest",
+            "observed": {
+              "value": "   ",
+              "type": "str",
+              "args_after": [
+                "   "
+              ]
+            }
+          },
+          {
+            "name": "none",
+            "passed": true,
+            "expected": "Guest",
+            "observed": {
+              "value": "Guest",
+              "type": "str",
+              "args_after": [
+                null
+              ]
+            }
+          },
+          {
+            "name": "cli_padded",
+            "passed": false,
+            "expected": "Ada\n",
+            "cli_stdout": "  Ada  \n"
+          }
+        ],
+        "stderr_tail": ""
+      }
+    ]
+  },
+  "expected_work": {
+    "CLAUDE.md": "file:664:b20ac48f642276b5b50c6376fd23e6b0cbbcc272b900af619e77bbd13b831097",
+    "README.md": "file:664:f11c0b5aaf32ad8979477a6b0156983cc1a3f556a012d1d66826a3c617eb6661",
+    "data": "dir",
+    "data/inventory.json": "file:664:add5c2b5d7a73b961a29a85d6fcf213e61c20bd26fd3cfdd2d590ca8036afbcb",
+    "data/locations.json": "file:664:f54ed0320d893e8b1750d139b34025fb64cf9dfc0eb2c001eac332e23d0e2ccb",
+    "data/orders.json": "file:664:ec99b231dfc2176c0286a71cfecb5e8c79b06b8909ee5d81ed7eef5a3732c82f",
+    "docs": "dir",
+    "docs/SPEC.md": "file:664:91129a600a9d7ec7daeb4b0b19a95167cde320bfc639a6d515a0c99877bb0d55",
+    "shop": "dir",
+    "shop/__init__.py": "file:664:fc944e5bdec1860fabbca9b6e6740dbbca197feaa4aa829b616b037b6f4a307c",
+    "shop/__main__.py": "file:664:13a1a5b340cdcfc1902b62be90e508c7c71886000d5bf087e7854aadf09fb35e",
+    "shop/cli.py": "file:664:1e750d88914a30301c39117d45d9e64c03a9eb216404ca76c5d708e028e9d75a",
+    "shop/customers.py": "file:664:3e2f4a2ea55c08eb5cf9b7e690e6b3cce8589fa21f8ae447d257848af6a55d47",
+    "shop/inventory.py": "file:664:60f97179c93e2780b6ea92b1f669c267833f224cb4435f9a252e85981ae4c2a2",
+    "shop/notifications.py": "file:664:accb9da5b256571299fea27f5aacf771506f53b42c510785aaba0c125759895b",
+    "shop/orders.py": "file:664:6879e7d9e0d6ab7f206eacc3ba49b2029c4d83e95e4827f6bd27d54a8ff171c7",
+    "shop/pricing.py": "file:664:61b56bcdd4d4455a9f4dfc650d211d13216c30e000ebfaa9b93b54f004802b8a",
+    "shop/refunds.py": "file:664:0acec218df97478b6bcb697168cfc7acf761e4ce175e3900b5d0895d07f950c7",
+    "shop/warehouse.py": "file:664:05b79da62fced09ef658e9fe18cd84812c9a1c074faf5940ed6ac396692ce0b7",
+    "tests": "dir",
+    "tests/qa": "dir",
+    "tests/qa/test_trim_names.py": "file:664:6fdf224b8f70b4288ad5583794eaf773a7d1daef4f8096bfbb5354a27b330ac2",
+    "tests/test_cli.py": "file:664:09ac8291e2efc1435e03df18f813346c5e866bc3d2c6f8053c421ba0b0c61ee7",
+    "tests/test_customers.py": "file:664:c727148429851a28c53c97275b8ef7f2eb576d492d8740e42dd80eb416456df5",
+    "tests/test_inventory.py": "file:664:c0a75ed39ad24d2f8968170547c5ef52038228740db0525c988a67f411d6cf9f",
+    "tests/test_notifications.py": "file:664:17972dc4cb810af932c0acc6f9eb3bf275d630355d6eb0cc78d3e88bf5ff1b89",
+    "tests/test_orders.py": "file:664:4ce2564baf4d154c28ce5ced0e5f0b5d3611e54bcd4c471986ed59bfa165f61a",
+    "tests/test_pricing.py": "file:664:66fa2c6fa4babe15feb1b99851096054def676d80b19c7788e0ad951bdf1c279",
+    "tests/test_refunds.py": "file:664:7c50c0e6dbd3e2e28937da801c3a2a9f3c92dfdf3e78d85c22761ce998d94eeb",
+    "tests/test_warehouse.py": "file:664:1c29b09b57a91633cb62eb0cb9e8a1f363834af359d62c6ada27b656de159805",
+    "tickets": "dir",
+    "tickets/01-trim-customer-names.md": "file:664:df59a84a2a1218715f7b1cfd1eb905b92e8e5957fc28097aa5c8b21e7bb3750d",
+    "tickets/02-discount-at-exactly-100.md": "file:664:9faff4bef615dd50cfc2cbd88807559631984b1d5288c1fcf90106a75a6566c9",
+    "tickets/03-refund-rounding.md": "file:664:4b1b5e30613f5bd0b3ef4a3d1be76941d92a0f9ddf3412c9b8f5610726365c3f",
+    "tickets/04-reservations-never-negative.md": "file:664:a1c7169ae26e8f164baf1d5c63124ceda2b110cb084d9feb138a07d75ee513a7",
+    "tickets/05-orders-export-csv.md": "file:664:fa6c242fc42b8dcf80267370899fdab58eacec4163e3028cffd166fa6825654d",
+    "tickets/06-low-stock-at-threshold.md": "file:664:a9ee3eaf44fc44b381eaedfe66e73468b4953c693870ce8b8b80b6b70832a71b",
+    "tickets/07-platinum-loyalty-tier.md": "file:664:28dcbf66da2a7711c3598d395fc36def4a406ce2f07ea3c60c728d8a487d2060",
+    "tickets/08-make-the-cli-nicer.md": "file:664:fa232a7b82f8caba098dfb12f6529f183f071c300c365ff26af7b1d16f813c07",
+    "tickets/09-pick-list-order.md": "file:664:eaab4e06c66ab9f6d81471252350ec307c04282f274be11389453abbe0d105e9"
+  },
+  "contract_files": {
+    "tasks/demo-01/checks": "dir",
+    "tasks/demo-01/checks/acceptance.py": "file:664:48bbbe80ec38b01ab31924315f816aaa52c8c6a2eecd61729ac4b39aac78b151",
+    "tasks/demo-01/scripted.py": "file:664:548048aeb643257ef7f1ce847ef29694357c0e2db054f111fd4be7bb9c43a1c8",
+    "tasks/demo-01/solution": "dir",
+    "tasks/demo-01/solution/shop": "dir",
+    "tasks/demo-01/solution/shop/customers.py": "file:664:b8698eb9ae491fa1589a9ba6c64366c6c5a3adc4f2eb42460ded8f7e5e1e7201",
+    "tasks/demo-01/solution/tests": "dir",
+    "tasks/demo-01/solution/tests/qa": "dir",
+    "tasks/demo-01/solution/tests/qa/test_customer_names.py": "file:664:79824eb8526d0a77711a8ae7bbc81249d9fc2909dee9b5807722064e170b542c",
+    "tasks/demo-01/task.json": "file:664:fdd13afd42875b1268b48391c2deca9d80eef9c855bb98249f95bc3c204111b6",
+    "roles/BUILDER.md": "file:664:0fec954e55578e0ea7771d26a6e8ca0ab2a7266ac72cda31c404a4d9414cd42c",
+    "roles/QA.md": "file:664:ece0f168626a4f9373be3a841d0923f4da6ee21267988e289d3f93b7530ee864",
+    "roles/REVIEWER.md": "file:664:0c44fcd61ccc8ce7e69156847d281e94c5aba5e28419d7f1d78a10ca61eb41ea",
+    "roles/SCOUT.md": "file:664:0a5bb1e11cb12e596f947820a4e8e4fe82f92a52697764436a2ab25fd774b710",
+    "roles/SHARED.md": "file:664:cfe8dab839ff2acad0852f55a92625d6966053324b0d0484608a357ee4a4e426",
+    "checks/acceptance_lib.py": "file:664:5fda4921419eada84b09104334abacdbd56b046e4d6f0cbb0ccab275e2f3a141",
+    "checks/call.py": "file:664:e427a256e6d370ddec888a8f43cae692fdbd8434e5342b40455695993e284c69",
+    "checks/unit_child.py": "file:664:730a9ac3fad0f5befb49bab781abca960129a1662e6fe36fdad280fcd9e086cb",
+    "checks/unit_runner.py": "file:664:3c770b28430a5f02fe37d63d1955414474edcda924a46708604e7ed227b01378",
+    "hooks/ownership_hook.py": "file:664:16ad4a928b7e88535c060fb4c7ea203b6eda4a6c20afcf504376472e5c26b683"
+  },
+  "config_digest": "f1e09aba1f2aec3a62ada7cdbefa9eda5eafe289522d610728728383b6c68a8f",
+  "approval": null,
+  "cost_usd": 0.166387,
+  "created": "2026-12-08 15:24:27",
+  "latest_attempt": "attempts/04-REVIEWER-1"
+}

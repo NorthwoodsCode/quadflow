@@ -1,0 +1,20 @@
+{
+  "run_id": "live-demo-01",
+  "status": "AWAITING_HUMAN_APPROVAL",
+  "next_role": null,
+  "active_role": null,
+  "reason": "all checks and the independent review passed for this exact snapshot",
+  "retryable": false,
+  "invocations": 4,
+  "repair_cycles": 0,
+  "roles": {
+    "SCOUT": "PASSED",
+    "BUILDER": "PASSED",
+    "QA": "PASSED",
+    "REVIEWER": "PASSED"
+  },
+  "verified_snapshot": "885f3f09bdb415566586ea583084c117fbf322c78ee718f3982db5bab37e659b",
+  "cost_usd": 0.166387,
+  "approval": null,
+  "triage": false
+}

@@ -1,0 +1,21 @@
+{
+  "nonce": "d02b10a6d5a14a159307fb0efc53fdb3",
+  "outcome": "PASSED",
+  "summary": "The one-line fix in display_name meets every requirement. The QA tests cover each case, and 5 of the 8 fail on the original code.",
+  "findings": [
+    "shop/customers.py: `(name or \"\").strip() or \"Guest\"` handles None, empty and whitespace-only names as Guest, strips padded names, and leaves plain names unchanged.",
+    "shop/cli.py:55 prints display_name(args.name), so the CLI path returns 'Ada' for '  Ada  '.",
+    "tests/qa/test_trim_names.py covers plain, padded, tabs and newlines, inner spaces kept, empty, whitespace, None, and the CLI case.",
+    "The mutation check showed 5 of 8 QA tests failing on the template, so the tests would catch the original bug and a regression of the fix.",
+    "The subprocess use in the tests is benign: a fixed argv, cwd set to the project root, and a timeout.",
+    "The change stays in scope: one source line and one new test file."
+  ],
+  "evidence": [
+    "Read shop/cli.py and shop/customers.py via Grep",
+    "Reviewed the diff",
+    "Observed checks: baseline 23 passed, acceptance 6/6 passed, qa 8 passed, mutation 5 failures on the template"
+  ],
+  "repair_target": "NONE",
+  "blocking_issues": [],
+  "changed_files": []
+}

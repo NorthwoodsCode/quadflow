@@ -41,6 +41,9 @@ python3 -B -m quadflow patch live-01     # a git-applicable patch for this direc
 The contract's `source` points at this directory, so a run copies it as it is on disk. Once this
 repository has commits, switching the source to `git` with a ref pins a run to a commit instead.
 
+Ticket 01 has run live this way, on 2026-12-08 with Sonnet on every role, for $0.17 in all. The record,
+with every handoff, packet, check and the patch, is [`../docs/runs/live-demo-01/`](../docs/runs/live-demo-01/).
+
 ## The tickets
 
 | Ticket | Seeded situation | What the run shows |

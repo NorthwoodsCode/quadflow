@@ -1,0 +1,1 @@
+QUADFLOW_UNIT_RESULT={"ast_count": 8, "child_exit": 1, "completed": true, "counts": {"discovered": 8, "errors": 0, "expected_failures": 0, "failures": 5, "skipped": 0, "tests_run": 8, "unexpected_successes": 0}, "folder": "tests/qa", "passed": false, "reason": ""}

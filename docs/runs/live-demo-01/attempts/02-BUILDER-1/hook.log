@@ -1,0 +1,1 @@
+{"decision": "allow", "path": "shop/customers.py", "reason": "within allowed paths", "tool": "Edit"}

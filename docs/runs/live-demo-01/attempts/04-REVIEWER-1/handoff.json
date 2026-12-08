@@ -1,0 +1,278 @@
+{
+  "attempt": 1,
+  "role": "REVIEWER",
+  "provider": "claude",
+  "invocation": 4,
+  "report": {
+    "nonce": "d02b10a6d5a14a159307fb0efc53fdb3",
+    "outcome": "PASSED",
+    "summary": "The one-line fix in display_name meets every requirement. The QA tests cover each case, and 5 of the 8 fail on the original code.",
+    "findings": [
+      "shop/customers.py: `(name or \"\").strip() or \"Guest\"` handles None, empty and whitespace-only names as Guest, strips padded names, and leaves plain names unchanged.",
+      "shop/cli.py:55 prints display_name(args.name), so the CLI path returns 'Ada' for '  Ada  '.",
+      "tests/qa/test_trim_names.py covers plain, padded, tabs and newlines, inner spaces kept, empty, whitespace, None, and the CLI case.",
+      "The mutation check showed 5 of 8 QA tests failing on the template, so the tests would catch the original bug and a regression of the fix.",
+      "The subprocess use in the tests is benign: a fixed argv, cwd set to the project root, and a timeout.",
+      "The change stays in scope: one source line and one new test file."
+    ],
+    "evidence": [
+      "Read shop/cli.py and shop/customers.py via Grep",
+      "Reviewed the diff",
+      "Observed checks: baseline 23 passed, acceptance 6/6 passed, qa 8 passed, mutation 5 failures on the template"
+    ],
+    "repair_target": "NONE",
+    "blocking_issues": [],
+    "changed_files": []
+  },
+  "runtime": {
+    "real_model_request": "COMPLETED",
+    "seconds": 11.0,
+    "hook_decisions": [],
+    "session_id": "75463178-cde3-4aaf-b401-6660a4a3ce46",
+    "num_turns": 4,
+    "duration_ms": 9979,
+    "total_cost_usd": 0.039535499999999994,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 5880,
+      "cache_read_input_tokens": 20535,
+      "output_tokens": 1395,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5880,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 633,
+          "cache_read_input_tokens": 8653,
+          "cache_creation_input_tokens": 817,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 817
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "permission_denials": [],
+    "structured_output_source": "structured_output"
+  },
+  "changed_files": [],
+  "scope_violations": [],
+  "reverted": [],
+  "tripwire": [],
+  "verification": {
+    "snapshot": "885f3f09bdb415566586ea583084c117fbf322c78ee718f3982db5bab37e659b",
+    "checks": {
+      "baseline": {
+        "name": "baseline",
+        "kind": "unittest",
+        "argv": [
+          "/usr/bin/python3",
+          "-I",
+          "-B",
+          "/checks/unit_runner.py",
+          "/work",
+          "tests"
+        ],
+        "exit_code": 0,
+        "stdout": "QUADFLOW_UNIT_RESULT={\"ast_count\": 23, \"child_exit\": 0, \"completed\": true, \"counts\": {\"discovered\": 23, \"errors\": 0, \"expected_failures\": 0, \"failures\": 0, \"skipped\": 0, \"tests_run\": 23, \"unexpected_successes\": 0}, \"folder\": \"tests\", \"passed\": true, \"reason\": \"\"}\n",
+        "stderr": "test_customer_name (test_cli.CommandLineTests.test_customer_name) ... ok\ntest_discount (test_cli.CommandLineTests.test_discount) ... ok\ntest_orders_list (test_cli.CommandLineTests.test_orders_list) ... ok\ntest_unknown_order_exits_two (test_cli.CommandLineTests.test_unknown_order_exits_two) ... ok\ntest_missing_name_is_guest (test_customers.CustomerNameTests.test_missing_name_is_guest) ... ok\ntest_plain_name (test_customers.CustomerNameTests.test_plain_name) ... ok\ntest_reserve_can_oversell (test_inventory.InventoryTests.test_reserve_can_oversell) ... ok\ntest_reserve_does_not_change_the_input (test_inventory.InventoryTests.test_reserve_does_not_change_the_input) ... ok\ntest_reserve_reduces_stock (test_inventory.InventoryTests.test_reserve_reduces_stock) ... ok\ntest_healthy_stock_is_quiet (test_notifications.AlertTests.test_healthy_stock_is_quiet) ... ok\ntest_low_stock_is_reported (test_notifications.AlertTests.test_low_stock_is_reported) ... ok\ntest_sample_file_has_three_orders (test_orders.OrderTests.test_sample_file_has_three_orders) ... ok\ntest_subtotal_sums_the_lines (test_orders.OrderTests.test_subtotal_sums_the_lines) ... ok\ntest_unknown_order_raises (test_orders.OrderTests.test_unknown_order_raises) ... ok\ntest_large_order_gets_ten_percent (test_pricing.DiscountTests.test_large_order_gets_ten_percent) ... ok\ntest_small_order_pays_full_price (test_pricing.DiscountTests.test_small_order_pays_full_price) ... ok\ntest_gold_above_two_thousand_dollars (test_pricing.LoyaltyTests.test_gold_above_two_thousand_dollars) ... ok\ntest_new_customer_is_bronze (test_pricing.LoyaltyTests.test_new_customer_is_bronze) ... ok\ntest_silver_at_five_hundred_dollars (test_pricing.LoyaltyTests.test_silver_at_five_hundred_dollars) ... ok\ntest_full_return (test_refunds.RefundTests.test_full_return) ... ok\ntest_one_third_returned (test_refunds.RefundTests.test_one_third_returned) ... ok\ntest_returning_more_than_bought_is_rejected (test_refunds.RefundTests.test_returning_more_than_bought_is_rejected) ... ok\ntest_every_line_is_picked_once (test_warehouse.PickListTests.test_every_line_is_picked_once) ... ok\n\n----------------------------------------------------------------------\nRan 23 tests in 0.257s\n\nOK\n",
+        "evidence": {
+          "ast_count": 23,
+          "child_exit": 0,
+          "completed": true,
+          "counts": {
+            "discovered": 23,
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests_run": 23,
+            "unexpected_successes": 0
+          },
+          "folder": "tests",
+          "passed": true,
+          "reason": ""
+        },
+        "passed": true,
+        "evidence_error": null
+      },
+      "acceptance": {
+        "name": "acceptance",
+        "kind": "acceptance",
+        "argv": [
+          "/usr/bin/python3",
+          "-I",
+          "-B",
+          "/task_checks/acceptance.py",
+          "/work",
+          "/checks"
+        ],
+        "exit_code": 0,
+        "stdout": "[{\"name\": \"plain\", \"expected\": \"Ada Okafor\", \"observed\": {\"value\": \"Ada Okafor\", \"type\": \"str\", \"args_after\": [\"Ada Okafor\"]}, \"passed\": true}, {\"name\": \"padded\", \"expected\": \"Ada Okafor\", \"observed\": {\"value\": \"Ada Okafor\", \"type\": \"str\", \"args_after\": [\"  Ada Okafor  \"]}, \"passed\": true}, {\"name\": \"empty\", \"expected\": \"Guest\", \"observed\": {\"value\": \"Guest\", \"type\": \"str\", \"args_after\": [\"\"]}, \"passed\": true}, {\"name\": \"whitespace\", \"expected\": \"Guest\", \"observed\": {\"value\": \"Guest\", \"type\": \"str\", \"args_after\": [\"   \"]}, \"passed\": true}, {\"name\": \"none\", \"expected\": \"Guest\", \"observed\": {\"value\": \"Guest\", \"type\": \"str\", \"args_after\": [null]}, \"passed\": true}, {\"name\": \"cli_padded\", \"expected\": \"Ada\\n\", \"cli_stdout\": \"Ada\\n\", \"cli_stderr\": \"\", \"cli_exit\": 0, \"passed\": true}]\n",
+        "stderr": "",
+        "evidence": [
+          {
+            "name": "plain",
+            "expected": "Ada Okafor",
+            "observed": {
+              "value": "Ada Okafor",
+              "type": "str",
+              "args_after": [
+                "Ada Okafor"
+              ]
+            },
+            "passed": true
+          },
+          {
+            "name": "padded",
+            "expected": "Ada Okafor",
+            "observed": {
+              "value": "Ada Okafor",
+              "type": "str",
+              "args_after": [
+                "  Ada Okafor  "
+              ]
+            },
+            "passed": true
+          },
+          {
+            "name": "empty",
+            "expected": "Guest",
+            "observed": {
+              "value": "Guest",
+              "type": "str",
+              "args_after": [
+                ""
+              ]
+            },
+            "passed": true
+          },
+          {
+            "name": "whitespace",
+            "expected": "Guest",
+            "observed": {
+              "value": "Guest",
+              "type": "str",
+              "args_after": [
+                "   "
+              ]
+            },
+            "passed": true
+          },
+          {
+            "name": "none",
+            "expected": "Guest",
+            "observed": {
+              "value": "Guest",
+              "type": "str",
+              "args_after": [
+                null
+              ]
+            },
+            "passed": true
+          },
+          {
+            "name": "cli_padded",
+            "expected": "Ada\n",
+            "cli_stdout": "Ada\n",
+            "cli_stderr": "",
+            "cli_exit": 0,
+            "passed": true
+          }
+        ],
+        "passed": true,
+        "evidence_error": null
+      },
+      "qa": {
+        "name": "qa",
+        "kind": "unittest",
+        "argv": [
+          "/usr/bin/python3",
+          "-I",
+          "-B",
+          "/checks/unit_runner.py",
+          "/work",
+          "tests/qa"
+        ],
+        "exit_code": 0,
+        "stdout": "QUADFLOW_UNIT_RESULT={\"ast_count\": 8, \"child_exit\": 0, \"completed\": true, \"counts\": {\"discovered\": 8, \"errors\": 0, \"expected_failures\": 0, \"failures\": 0, \"skipped\": 0, \"tests_run\": 8, \"unexpected_successes\": 0}, \"folder\": \"tests/qa\", \"passed\": true, \"reason\": \"\"}\n",
+        "stderr": "test_cli_padded (test_trim_names.TrimNameCliTests.test_cli_padded) ... ok\ntest_empty_is_guest (test_trim_names.TrimNameTests.test_empty_is_guest) ... ok\ntest_inner_space_kept (test_trim_names.TrimNameTests.test_inner_space_kept) ... ok\ntest_none_is_guest (test_trim_names.TrimNameTests.test_none_is_guest) ... ok\ntest_padded_is_stripped (test_trim_names.TrimNameTests.test_padded_is_stripped) ... ok\ntest_plain_unchanged (test_trim_names.TrimNameTests.test_plain_unchanged) ... ok\ntest_tabs_and_newlines_stripped (test_trim_names.TrimNameTests.test_tabs_and_newlines_stripped) ... ok\ntest_whitespace_is_guest (test_trim_names.TrimNameTests.test_whitespace_is_guest) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.062s\n\nOK\n",
+        "evidence": {
+          "ast_count": 8,
+          "child_exit": 0,
+          "completed": true,
+          "counts": {
+            "discovered": 8,
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests_run": 8,
+            "unexpected_successes": 0
+          },
+          "folder": "tests/qa",
+          "passed": true,
+          "reason": ""
+        },
+        "passed": true,
+        "evidence_error": null
+      },
+      "mutation": {
+        "name": "mutation",
+        "kind": "unittest",
+        "argv": [
+          "/usr/bin/python3",
+          "-I",
+          "-B",
+          "/checks/unit_runner.py",
+          "/work",
+          "tests/qa"
+        ],
+        "exit_code": 1,
+        "stdout": "QUADFLOW_UNIT_RESULT={\"ast_count\": 8, \"child_exit\": 1, \"completed\": true, \"counts\": {\"discovered\": 8, \"errors\": 0, \"expected_failures\": 0, \"failures\": 5, \"skipped\": 0, \"tests_run\": 8, \"unexpected_successes\": 0}, \"folder\": \"tests/qa\", \"passed\": false, \"reason\": \"\"}\n",
+        "stderr": "test_cli_padded (test_trim_names.TrimNameCliTests.test_cli_padded) ... FAIL\ntest_empty_is_guest (test_trim_names.TrimNameTests.test_empty_is_guest) ... ok\ntest_inner_space_kept (test_trim_names.TrimNameTests.test_inner_space_kept) ... FAIL\ntest_none_is_guest (test_trim_names.TrimNameTests.test_none_is_guest) ... ok\ntest_padded_is_stripped (test_trim_names.TrimNameTests.test_padded_is_stripped) ... FAIL\ntest_plain_unchanged (test_trim_names.TrimNameTests.test_plain_unchanged) ... ok\ntest_tabs_and_newlines_stripped (test_trim_names.TrimNameTests.test_tabs_and_newlines_stripped) ... FAIL\ntest_whitespace_is_guest (test_trim_names.TrimNameTests.test_whitespace_is_guest) ... FAIL\n\n======================================================================\nFAIL: test_cli_padded (test_trim_names.TrimNameCliTests.test_cli_padded)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/tests/qa/test_trim_names.py\", line 38, in test_cli_padded\n    self.assertEqual(result.stdout, \"Ada\\n\")\nAssertionError: '  Ada  \\n' != 'Ada\\n'\n-   Ada  \n+ Ada\n\n\n======================================================================\nFAIL: test_inner_space_kept (test_trim_names.TrimNameTests.test_inner_space_kept)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/tests/qa/test_trim_names.py\", line 22, in test_inner_space_kept\n    self.assertEqual(display_name(\" Ada  Okafor \"), \"Ada  Okafor\")\nAssertionError: ' Ada  Okafor ' != 'Ada  Okafor'\n-  Ada  Okafor \n? -           -\n+ Ada  Okafor\n\n\n======================================================================\nFAIL: test_padded_is_stripped (test_trim_names.TrimNameTests.test_padded_is_stripped)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/tests/qa/test_trim_names.py\", line 16, in test_padded_is_stripped\n    self.assertEqual(display_name(\"  Ada Okafor  \"), \"Ada Okafor\")\nAssertionError: '  Ada Okafor  ' != 'Ada Okafor'\n-   Ada Okafor  \n? --          --\n+ Ada Okafor\n\n\n======================================================================\nFAIL: test_tabs_and_newlines_stripped (test_trim_names.TrimNameTests.test_tabs_and_newlines_stripped)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/tests/qa/test_trim_names.py\", line 19, in test_tabs_and_newlines_stripped\n    self.assertEqual(display_name(\"\\t Ada\\n\"), \"Ada\")\nAssertionError: '\\t Ada\\n' != 'Ada'\n- \t Ada\n? --\n+ Ada\n- \n\n\n======================================================================\nFAIL: test_whitespace_is_guest (test_trim_names.TrimNameTests.test_whitespace_is_guest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/tests/qa/test_trim_names.py\", line 28, in test_whitespace_is_guest\n    self.assertEqual(display_name(\"   \"), \"Guest\")\nAssertionError: '   ' != 'Guest'\n-    \n+ Guest\n\n\n----------------------------------------------------------------------\nRan 8 tests in 0.065s\n\nFAILED (failures=5)\n",
+        "evidence": {
+          "ast_count": 8,
+          "child_exit": 1,
+          "completed": true,
+          "counts": {
+            "discovered": 8,
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 5,
+            "skipped": 0,
+            "tests_run": 8,
+            "unexpected_successes": 0
+          },
+          "folder": "tests/qa",
+          "passed": false,
+          "reason": ""
+        },
+        "passed": true,
+        "evidence_error": null,
+        "sensitive": true
+      }
+    },
+    "passed": true
+  },
+  "outcome": "PASSED",
+  "reason": "all checks and the independent review passed for this exact snapshot",
+  "notes": []
+}

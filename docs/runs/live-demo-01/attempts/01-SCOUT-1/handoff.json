@@ -1,0 +1,84 @@
+{
+  "attempt": 1,
+  "role": "SCOUT",
+  "provider": "claude",
+  "invocation": 1,
+  "report": {
+    "nonce": "19f34588d29d42a4bde82204ee769545",
+    "outcome": "PASSED",
+    "summary": "The only change needed is in `display_name` in shop/customers.py. It should strip the name and fall back to Guest if nothing is left. The CLI needs no change.",
+    "findings": [
+      "shop/customers.py:7 is `return name or \"Guest\"`. It doesn't strip, so '  Ada Okafor  ' comes back padded. A whitespace-only '   ' is truthy and also comes back unchanged instead of becoming Guest.",
+      "Smallest fix: in `display_name`, strip the name when it isn't None, then return the stripped value, or \"Guest\" if that is empty. None and '' already give Guest and must keep doing so. Plain names must stay unchanged.",
+      "shop/cli.py:19 and :55 pass the optional positional `name` straight to `customers.display_name` and print the result. Once `display_name` strips, `python3 -B -m shop customers name '  Ada  '` prints Ada, so the CLI needs no edit. With no argument, argparse gives None and the output is Guest.",
+      "Acceptance cases the current code fails: padded, whitespace and cli_padded. Plain, empty and none already pass.",
+      "`display_name` is called only from shop/cli.py:55, so the change is low risk. Interior whitespace should be left alone; only strip the ends.",
+      "tests/test_customers.py covers only the plain and None cases. It has no tests for padded, empty or whitespace-only names, and none for the CLI. A QA role could add them, but the contract doesn't require it."
+    ],
+    "evidence": [
+      "Read shop/customers.py",
+      "Read shop/cli.py",
+      "Read tests/test_customers.py",
+      "Grepped for display_name across the repo, which found the CLI call, the tests, README.md and tickets/01-trim-customer-names.md"
+    ],
+    "repair_target": "NONE",
+    "blocking_issues": [],
+    "changed_files": []
+  },
+  "runtime": {
+    "real_model_request": "COMPLETED",
+    "seconds": 12.2,
+    "hook_decisions": [],
+    "session_id": "fed095fb-e193-4ec1-894f-38e2f833d2db",
+    "num_turns": 7,
+    "duration_ms": 10556,
+    "total_cost_usd": 0.0488893,
+    "usage": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 8994,
+      "cache_read_input_tokens": 12513,
+      "output_tokens": 1165,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 8994,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 804,
+          "cache_read_input_tokens": 6372,
+          "cache_creation_input_tokens": 2622,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 2622
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "permission_denials": [],
+    "structured_output_source": "structured_output"
+  },
+  "changed_files": [],
+  "scope_violations": [],
+  "reverted": [],
+  "tripwire": [],
+  "verification": null,
+  "outcome": "PASSED",
+  "reason": "The only change needed is in `display_name` in shop/customers.py. It should strip the name and fall back to Guest if nothing is left. The CLI needs no change.",
+  "notes": []
+}

@@ -1,0 +1,20 @@
+{
+  "nonce": "32238aebb95145e1a6fc81b5457517e5",
+  "outcome": "PASSED",
+  "summary": "display_name now strips surrounding whitespace and falls back to Guest when the result is empty or the name is None.",
+  "findings": [
+    "shop/customers.py:7 changed from `return name or \"Guest\"` to `return (name or \"\").strip() or \"Guest\"`.",
+    "Plain names are unchanged and interior whitespace is left alone.",
+    "The CLI passes the name to display_name, so it needs no change."
+  ],
+  "evidence": [
+    "Read shop/customers.py",
+    "Edited shop/customers.py",
+    "Did not run any checks; the orchestrator runs them."
+  ],
+  "repair_target": "NONE",
+  "blocking_issues": [],
+  "changed_files": [
+    "shop/customers.py"
+  ]
+}
