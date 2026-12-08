@@ -1,0 +1,14 @@
+{
+  "title": "Pick list in walking order",
+  "requirements": [
+    "pick_list orders lines by aisle, then shelf, then SKU",
+    "python3 -B -m shop picklist ORD-1003 prints FILTER-05, SPOON-03, TEA-02, KETTLE-01, MUG-01 in that order",
+    "picklist ORD-1001 prints TEA-02 then MUG-01; an unknown order exits 2",
+    "pick_list is pure: it must not reorder the order's own lines (review item; no check can see it)"
+  ],
+  "acceptance_cases": ["ord_1003", "ord_1001", "unknown_order"],
+  "expected_initial_failures": ["ord_1003", "ord_1001"],
+  "source": {"kind": "dir", "path": "demo"},
+  "profile_overrides": {"allowed_paths": {"BUILDER": ["shop/warehouse.py"], "QA": ["tests/qa/*"]}},
+  "notes_for_humans": "Correct output is testable; purity is not. See demo/tickets/09-pick-list-order.md."
+}

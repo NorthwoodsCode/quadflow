@@ -1,0 +1,14 @@
+{
+  "title": "Low-stock alert at the threshold",
+  "requirements": [
+    "low_stock_alerts(stock, threshold) alerts for every SKU at or below the threshold",
+    "Alerts are sorted by SKU and formatted 'low stock: SKU (N left)'",
+    "A threshold of 0 alerts only on SKUs at 0",
+    "Only shop/notifications.py changes"
+  ],
+  "acceptance_cases": ["below", "at_threshold", "above", "sorted", "zero_threshold"],
+  "expected_initial_failures": ["at_threshold", "zero_threshold"],
+  "source": {"kind": "dir", "path": "demo"},
+  "profile_overrides": {"allowed_paths": {"BUILDER": ["shop/notifications.py"], "QA": ["tests/qa/*"]}},
+  "notes_for_humans": "A one-character boundary bug in a second module, with the threshold-zero case as the second failing acceptance case. See demo/tickets/06-low-stock-at-threshold.md."
+}

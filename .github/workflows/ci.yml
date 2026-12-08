@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Compile
+        run: python3 -m compileall -q four_roles tests checks hooks
+      - name: Fast tier
+        run: make test
+      - name: Loop tier (scripted roles, direct verifier, no model)
+        run: make test-loop
+      - name: UI tests (the bubblewrap sandbox tier is not available on this runner and runs locally with make test-sandbox)
+        run: python3 -B -m unittest tests.test_ui

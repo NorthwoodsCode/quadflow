@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four roles</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header>
+  <h1>Four roles</h1>
+  <nav aria-label="views">
+    <button data-view="runs" class="nav active" type="button" aria-current="page">Runs</button>
+    <button data-view="new" class="nav" type="button">New run</button>
+    <button data-view="tickets" class="nav" type="button">Tickets</button>
+    <button data-view="doctor" class="nav" type="button">Doctor</button>
+  </nav>
+  <span id="mode" class="pill"></span>
+  <span class="spacer"></span>
+  <span id="poll" class="muted small"></span>
+  <span id="clock" class="muted small"></span>
+</header>
+<main>
+  <aside id="sidebar" aria-label="runs">
+    <div class="side-head"><strong>Runs</strong> <span id="run-count" class="muted"></span></div>
+    <div id="legend"></div>
+    <ul id="run-list"></ul>
+  </aside>
+  <section id="content">
+    <div id="notice" class="notice hidden" role="status" aria-live="polite"></div>
+    <div id="view" tabindex="-1"></div>
+  </section>
+</main>
+<template id="tpl-token-missing">
+  <div class="card">
+    <h2>No token</h2>
+    <p>Open the exact URL that <code>python3 -B -m four_roles ui</code> printed. It carries a one-time token for this browser session.</p>
+  </div>
+</template>
+<script src="/app.js"></script>
+</body>
+</html>

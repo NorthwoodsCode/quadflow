@@ -1,0 +1,14 @@
+{
+  "title": "Orders of $100 or more get 10% off",
+  "requirements": [
+    "discounted_total(total_cents) returns the amount to charge, in integer cents",
+    "Orders under $100 pay full price",
+    "An order of exactly $100 (10000 cents) gets 10% off: 10000 -> 9000",
+    "Orders over $100 get 10% off: 15000 -> 13500",
+    "Zero stays zero",
+    "The threshold is a named constant, not a bare number in the comparison (review item, not testable)"
+  ],
+  "acceptance_cases": ["under_threshold", "just_under", "exactly_threshold", "over_threshold", "zero"],
+  "expected_initial_failures": ["exactly_threshold"],
+  "notes_for_humans": "The shop-domain example from the fundamentals write-up. Builder owns shop/pricing.py; QA owns tests_qa/. One requirement is only reviewable, which is why the Reviewer exists."
+}

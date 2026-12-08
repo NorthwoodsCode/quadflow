@@ -1,0 +1,13 @@
+{
+  "title": "Discount applies at exactly $100",
+  "requirements": [
+    "order_discount_cents(10000) returns 1000: orders of at least $100 get 10 percent off",
+    "9999 -> 0, 15000 -> 1500, 0 -> 0",
+    "The threshold is a named constant used in the comparison, not a bare number (review item; no check can test it)"
+  ],
+  "acceptance_cases": ["under", "just_under", "exactly", "over", "zero"],
+  "expected_initial_failures": ["exactly"],
+  "source": {"kind": "dir", "path": "demo"},
+  "profile_overrides": {"allowed_paths": {"BUILDER": ["shop/pricing.py"], "QA": ["tests/qa/*"]}},
+  "notes_for_humans": "Boundary bug plus a requirement only review can check. See demo/tickets/02-discount-at-exactly-100.md."
+}

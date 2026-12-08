@@ -1,0 +1,13 @@
+{
+  "title": "Add a platinum loyalty tier",
+  "requirements": [
+    "Lifetime spend of at least 500000 cents earns the platinum tier with 8 percent off",
+    "Bronze, silver and gold are unchanged",
+    "docs/SPEC.md section 2.2 and LOYALTY_TIERS in shop/pricing.py agree row for row; code without the spec change fails acceptance"
+  ],
+  "acceptance_cases": ["bronze", "silver", "gold", "platinum", "platinum_above", "spec_matches_code"],
+  "expected_initial_failures": ["platinum", "platinum_above"],
+  "source": {"kind": "dir", "path": "demo"},
+  "profile_overrides": {"allowed_paths": {"BUILDER": ["shop/pricing.py", "docs/SPEC.md"], "QA": ["tests/qa/*"]}},
+  "notes_for_humans": "Locked numbers live in two places and must move together. See demo/tickets/07-platinum-loyalty-tier.md."
+}

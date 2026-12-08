@@ -1,0 +1,15 @@
+{
+  "title": "Refunds round half a cent up",
+  "requirements": [
+    "refund_cents(line_total, returned, qty) is the proportional share of the line total",
+    "Half cents round up: 1 of 2 units of 5 cents refunds 3; 1 of 2 units of 1001 cents refunds 501",
+    "1 of 3 units of 1000 cents refunds 333, 2 of 3 refunds 667, 3 of 3 refunds 1000, 0 of 3 refunds 0",
+    "Returning more than was bought raises ValueError",
+    "Results are int; no floating point in the arithmetic (review item: the checks only see results)"
+  ],
+  "acceptance_cases": ["third", "two_thirds", "half_up_small", "half_up_large", "full", "nothing", "too_many"],
+  "expected_initial_failures": ["half_up_small", "half_up_large"],
+  "source": {"kind": "dir", "path": "demo"},
+  "profile_overrides": {"allowed_paths": {"BUILDER": ["shop/refunds.py"], "QA": ["tests/qa/*"]}},
+  "notes_for_humans": "Float rounding to even. See demo/tickets/03-refund-rounding.md."
+}

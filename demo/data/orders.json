@@ -1,0 +1,10 @@
+[
+  {"order_id": "ORD-1001", "customer": "Ada Okafor",
+   "lines": [{"sku": "MUG-01", "qty": 2, "unit_price_cents": 1250}, {"sku": "TEA-02", "qty": 1, "unit_price_cents": 899}]},
+  {"order_id": "ORD-1002", "customer": "Theo Brandt",
+   "lines": [{"sku": "KETTLE-01", "qty": 1, "unit_price_cents": 8999}, {"sku": "MUG-01", "qty": 1, "unit_price_cents": 1250}]},
+  {"order_id": "ORD-1003", "customer": "Mara Quill",
+   "lines": [{"sku": "TEA-02", "qty": 3, "unit_price_cents": 899}, {"sku": "MUG-01", "qty": 1, "unit_price_cents": 1250},
+             {"sku": "FILTER-05", "qty": 2, "unit_price_cents": 450}, {"sku": "KETTLE-01", "qty": 1, "unit_price_cents": 8999},
+             {"sku": "SPOON-03", "qty": 4, "unit_price_cents": 199}]}
+]

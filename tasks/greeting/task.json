@@ -1,0 +1,15 @@
+{
+  "title": "Fix greeting whitespace without changing the public interface",
+  "requirements": [
+    "greet(name=None) and the command line must produce the same greeting",
+    "No argument -> Hello, World!",
+    "Brandon -> Hello, Brandon!",
+    "'  Brandon  ' -> Hello, Brandon! (surrounding whitespace is trimmed)",
+    "Empty string -> Hello, World!",
+    "Whitespace-only string -> Hello, World!",
+    "The command line prints exactly one greeting line"
+  ],
+  "acceptance_cases": ["default", "name", "padded_name", "empty", "whitespace"],
+  "expected_initial_failures": ["padded_name", "whitespace"],
+  "notes_for_humans": "A one-function bug small enough to hold in your head. Builder owns app/greeting.py; QA owns tests_qa/."
+}

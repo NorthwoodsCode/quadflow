@@ -1,0 +1,29 @@
+{
+  "title": "Reservations never go negative",
+  "requirements": [
+    "reserve(stock, sku, qty) returns a new map with qty units removed; the input is unchanged",
+    "Reserving more than is on hand, or an unknown SKU, raises InsufficientStock",
+    "Reserving exactly the stock leaves 0",
+    "A non-positive qty raises ValueError",
+    "The CLI exits 2 on an oversell and prints nothing to stdout",
+    "tests/test_inventory.py asserts the oversell in test_reserve_can_oversell; QA owns that file: replace that test with one asserting InsufficientStock and keep the other two tests, then add contract tests under tests/qa/"
+  ],
+  "acceptance_cases": ["reduces", "exact", "oversell", "unknown_sku", "zero_qty", "input_unchanged", "cli_oversell"],
+  "expected_initial_failures": ["oversell", "unknown_sku", "cli_oversell"],
+  "source": {"kind": "dir", "path": "demo"},
+  "profile_overrides": {
+    "allowed_paths": {"BUILDER": ["shop/inventory.py"], "QA": ["tests/qa/*", "tests/test_inventory.py"]},
+    "checks": {
+      "baseline":        {"kind": "unittest", "folder": "tests", "exclude": ["test_inventory.py"]},
+      "acceptance":      {"kind": "acceptance", "script": "acceptance.py"},
+      "qa":              {"kind": "unittest", "folder": "tests/qa"},
+      "inventory_tests": {"kind": "command", "argv": ["/usr/bin/python3", "-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_inventory.py"], "expect_exit": 0, "expect_output": "OK", "forbid_output": ["skipped", "Ran 0 tests", "expected failures"]}
+    },
+    "stage_checks": {
+      "BUILDER":  ["baseline", "acceptance"],
+      "QA":       ["baseline", "acceptance", "qa", "inventory_tests"],
+      "REVIEWER": ["baseline", "acceptance", "qa", "inventory_tests"]
+    }
+  },
+  "notes_for_humans": "The tests were wrong. The contract carves test_inventory.py out of the baseline, gives it to QA, and runs it on its own after QA. See demo/tickets/04-reservations-never-negative.md."
+}
