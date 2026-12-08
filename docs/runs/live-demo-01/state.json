@@ -1,13 +1,13 @@
 {
   "run_id": "live-demo-01",
-  "status": "AWAITING_HUMAN_APPROVAL",
+  "status": "PASSED",
   "next_role": null,
   "active_role": null,
   "source": {
     "kind": "dir",
     "path": "demo"
   },
-  "reason": "all checks and the independent review passed for this exact snapshot",
+  "reason": "a human approved this exact verified snapshot",
   "retryable": false,
   "repair_reason": null,
   "pending_checks": null,
@@ -430,7 +430,12 @@
     "hooks/ownership_hook.py": "file:664:16ad4a928b7e88535c060fb4c7ea203b6eda4a6c20afcf504376472e5c26b683"
   },
   "config_digest": "f1e09aba1f2aec3a62ada7cdbefa9eda5eafe289522d610728728383b6c68a8f",
-  "approval": null,
+  "approval": {
+    "snapshot": "885f3f09bdb415566586ea583084c117fbf322c78ee718f3982db5bab37e659b",
+    "time": "2026-12-08 15:57:45",
+    "provider": "claude",
+    "scripted_demo": false
+  },
   "cost_usd": 0.166387,
   "created": "2026-12-08 15:24:27",
   "latest_attempt": "attempts/04-REVIEWER-1"

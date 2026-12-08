@@ -1,9 +1,9 @@
 {
   "run_id": "live-demo-01",
-  "status": "AWAITING_HUMAN_APPROVAL",
+  "status": "PASSED",
   "next_role": null,
   "active_role": null,
-  "reason": "all checks and the independent review passed for this exact snapshot",
+  "reason": "a human approved this exact verified snapshot",
   "retryable": false,
   "invocations": 4,
   "repair_cycles": 0,
@@ -15,6 +15,11 @@
   },
   "verified_snapshot": "885f3f09bdb415566586ea583084c117fbf322c78ee718f3982db5bab37e659b",
   "cost_usd": 0.166387,
-  "approval": null,
+  "approval": {
+    "snapshot": "885f3f09bdb415566586ea583084c117fbf322c78ee718f3982db5bab37e659b",
+    "time": "2026-12-08 15:57:45",
+    "provider": "claude",
+    "scripted_demo": false
+  },
   "triage": false
 }

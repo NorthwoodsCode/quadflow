@@ -152,6 +152,4 @@ Evidence:
 
 ## Approval
 
-Verified snapshot: 885f3f09bdb415566586ea583084c117fbf322c78ee718f3982db5bab37e659b
-
-    python3 -B -m quadflow approve live-demo-01 --snapshot 885f3f09bdb415566586ea583084c117fbf322c78ee718f3982db5bab37e659b
+Run is PASSED; nothing to approve.

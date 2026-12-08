@@ -4,8 +4,8 @@ The first run of all four roles against live Claude Code sessions, recorded on 2
 under `attempts/` and `initial/`, with `state.json`, `config.json` and `initial.json`, are the run's
 own records, copied as the orchestrator and the CLI wrote them, except that paths under the owner's
 home directory are shortened to `~` in `command.json`, `packet.json`, `prompt.txt` and `settings.json`.
-`show.md` and `status.json` are command output captured after the run, `candidate.patch` is what
-`patch` wrote, and this page was written for the record.
+`show.md` and `status.json` are command output captured after the approval, the two patches are what
+`patch` wrote before and after it, and this page was written for the record.
 
 ## The run
 
@@ -16,7 +16,7 @@ home directory are shortened to `~` in `command.json`, `packet.json`, `prompt.tx
 | Claude Code | 2.1.302 with a claude.ai login (`require_subscription_auth` is on) |
 | Working copies | outside the repository, `QUADFLOW_RUNS_DIR=~/quadflow-runs` |
 | Commands | `doctor --strict`, `new`, `stage` for the Scout alone, `auto` for the rest, `show`, `patch` |
-| End state | `AWAITING_HUMAN_APPROVAL` on snapshot `885f3f09…`, 4 invocations, 0 repair cycles |
+| End state | `PASSED`: the owner approved snapshot `885f3f09…` by hand the same day, after 4 invocations and 0 repair cycles |
 
 | Role | Turns | CLI time | Wall clock | Cost | Report arrived as |
 |---|---|---|---|---|---|
@@ -48,17 +48,20 @@ pay it per request.
   `attempts/04-REVIEWER-1/packet.json`, where `scout_report` is null.
 - The advisory tripwire flagged `subprocess` in the QA test file. The Reviewer read the test and
   judged it benign: a fixed argv, a working directory and a timeout.
+- The human gate closed the loop: `approve` with the verified hash moved the run to `PASSED` and
+  recorded the approval in `state.json`. The patch written after approval is byte-identical to the one
+  written before it, which is the point of approving a hash rather than a description.
 
 ## What is here
 
 | Path | What it is |
 |---|---|
-| `show.md` | the `show` output: requirements, diff, QA tests, observed checks, review, sessions, approval command |
+| `show.md` | the `show` output: requirements, diff, QA tests, observed checks, review, sessions, approval state |
 | `status.json` | the `status --json` output |
 | `state.json` | the run state the orchestrator writes, with every check result on the verified snapshot |
 | `config.json` | the resolved profile and task contract the run was created from |
 | `initial.json`, `initial/` | the checks run on the untouched original before any role, with the original's snapshot hash, and their stdout and stderr |
-| `candidate.patch` | the verified diff as `patch` writes it before approval; `git apply --directory=demo` applies it to the demo project |
+| `candidate.patch`, `approved.patch` | the verified diff as `patch` writes it before and after approval, byte-identical; `git apply --directory=demo` applies either to the demo project |
 | `attempts/NN-ROLE-1/handoff.json` | what the orchestrator recorded about the attempt: outcome, changed files, runtime facts, verification |
 | `attempts/NN-ROLE-1/report.json` | the role's structured report, as parsed |
 | `attempts/NN-ROLE-1/packet.json` | what the role received |
@@ -78,8 +81,6 @@ pay it per request.
   them is `candidate.patch`.
 - `owner.json` and `.lock` are run bookkeeping: the tool marker that lets `quadflow` recognise the
   directory, and the empty lock file.
-- `approved.patch` does not exist yet. The run had not been through the human gate when this record
-  was made.
 
 ## Reproducing it
 
