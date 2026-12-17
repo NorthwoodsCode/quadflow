@@ -10,6 +10,15 @@ Four roles, one orchestrator. Nothing ships on its own say-so.
 > and the approval gate. Standard library only; nothing to install beyond Python 3.12, bubblewrap and
 > Claude Code.
 
+**Why it matters.** The orchestrator, not the model, decides what counts as done.
+
+**Result so far:** one full live run (2026-12-08, demo ticket 01, Sonnet on every role): SCOUT,
+BUILDER, QA and REVIEWER all passed in 4 sessions and 22 turns for $0.17, and the owner approved the
+exact verified snapshot by hash. The whole record is in [`docs/runs/live-demo-01/`](docs/runs/live-demo-01/README.md).
+
+**Try it offline in three commands** (no model, no quota): `python3 -B -m quadflow doctor --scripted --strict`,
+then `python3 -B -m quadflow new --scripted --id demo`, then `python3 -B -m quadflow auto demo`.
+
 `demo/` is a small shop back office built to be operated on: nine tickets, eight with contracts, seeded
 bugs the baseline suite does not catch, and reference solutions the scripted roles apply. Start there
 once the greeting exercise makes sense; its [README](demo/README.md) lists the tickets and the lesson
@@ -304,3 +313,7 @@ a shell), the unit runner against a forged summary, both built-in task fixtures,
 scenario, directory and git sources with the patch command, the adapter's command line and parser, the
 live adapter against a fake `claude` executable, and a command-line smoke test through the real sandbox
 when bubblewrap is available. No test calls a model.
+
+## Related
+
+[Resume site](https://northwoodscode.github.io/resume/) · [dealer-quote-to-order](https://github.com/NorthwoodsCode/dealer-quote-to-order) (.NET and React proof of concept) · [AI-Cyber-Defense-Accelerator](https://github.com/NorthwoodsCode/AI-Cyber-Defense-Accelerator) (security dashboard showcase) · [fundamentals](https://github.com/NorthwoodsCode/fundamentals) (the teaching repo this builds on).
