@@ -16,3 +16,7 @@ Please do not file public issues for vulnerabilities. This is a personal project
   running inside the test process.
 - The verifier and the checks run inside a bubblewrap sandbox with the network off. Workers have no Bash tool.
 - Keep secrets out of any working copy a run uses.
+
+## Sharing run evidence
+
+Use synthetic inputs for public runs. Before adding anything under `docs/runs/` or `tests/fixtures/`, inspect prompts, responses, logs, patches, filenames and metadata together. Check for copied client code, personal paths, credentials and material the contributor cannot redistribute. Verify applicable provider terms. Keep original private runs outside the repository and export only the reviewed example.
